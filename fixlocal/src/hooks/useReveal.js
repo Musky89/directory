@@ -14,19 +14,43 @@ function getObserver() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.05, rootMargin: "0px 0px -8% 0px" }
   );
   return observer;
 }
 
-// Observe all elements with the .reveal class once on mount.
+// Observe all elements with the .reveal class on mount.
+// Also: respect reduced motion, and force-reveal as a safety net so content
+// can never get stuck invisible (e.g. observer never fires, JS errors elsewhere).
 export default function useReveal() {
   useEffect(() => {
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const els = Array.from(document.querySelectorAll(".reveal:not(.is-visible)"));
+
+    if (reduce) {
+      els.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
     const obs = getObserver();
-    if (!obs) return;
-    const els = document.querySelectorAll(".reveal:not(.is-visible)");
+    if (!obs) {
+      els.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
     els.forEach((el) => obs.observe(el));
+
+    // Safety net: force-reveal anything still hidden after 1.5s.
+    const t = setTimeout(() => {
+      document
+        .querySelectorAll(".reveal:not(.is-visible)")
+        .forEach((el) => el.classList.add("is-visible"));
+    }, 1500);
+
     return () => {
+      clearTimeout(t);
       els.forEach((el) => {
         try {
           obs.unobserve(el);

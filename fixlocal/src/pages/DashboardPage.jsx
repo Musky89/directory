@@ -423,12 +423,11 @@ function PerformanceChart() {
       </div>
       <div className="h-40 flex items-end gap-1.5">
         {data.map((v, i) => (
-          <div key={i} className="flex-1 flex flex-col items-center justify-end group">
-            <div
-              className="w-full rounded-md bg-gradient-to-t from-trust-700 to-trust-200 group-hover:from-trust-700 group-hover:to-amber transition-all"
-              style={{ height: `${(v / max) * 100}%` }}
-            />
-          </div>
+          <div
+            key={i}
+            className="flex-1 rounded-md bg-gradient-to-t from-trust-700 to-trust-200 hover:to-amber transition-all"
+            style={{ height: `${Math.max(4, (v / max) * 100)}%` }}
+          />
         ))}
       </div>
       <div className="mt-3 flex justify-between text-[11px] text-charcoal/40">

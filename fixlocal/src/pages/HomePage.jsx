@@ -694,13 +694,6 @@ function ReviewsWall() {
       providerName: "Mthembu Electrical",
     },
     {
-      author: "Tasneem A.",
-      suburb: "Ballito",
-      rating: 5,
-      body: "Two other roofers missed the leak. Coastline found it in twenty minutes and fixed it the same day. No leak since the last storm.",
-      providerName: "Coastline Roof Repairs",
-    },
-    {
       author: "Devon P.",
       suburb: "Mount Edgecombe",
       rating: 5,
