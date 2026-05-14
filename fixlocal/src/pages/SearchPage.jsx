@@ -10,6 +10,8 @@ import {
   BadgeCheck,
   Zap,
   Clock,
+  Search as SearchIcon,
+  MapPin,
 } from "lucide-react";
 import PageShell from "../components/PageShell.jsx";
 import SearchBar from "../components/SearchBar.jsx";
@@ -17,7 +19,7 @@ import ProviderCard from "../components/ProviderCard.jsx";
 import { providers, categories } from "../data/mockData.js";
 
 const RATING_OPTIONS = [
-  { value: 0, label: "Any rating" },
+  { value: 0, label: "Any" },
   { value: 3, label: "3.0+" },
   { value: 4, label: "4.0+" },
   { value: 4.5, label: "4.5+" },
@@ -25,9 +27,9 @@ const RATING_OPTIONS = [
 
 const RESPONSE_OPTIONS = [
   { value: 0, label: "Any time" },
-  { value: 30, label: "Within 30 min" },
-  { value: 60, label: "Within 1 hr" },
-  { value: 240, label: "Within 4 hrs" },
+  { value: 30, label: "30 min" },
+  { value: 60, label: "1 hour" },
+  { value: 240, label: "4 hours" },
 ];
 
 function parseResponse(str) {
@@ -74,7 +76,8 @@ export default function SearchPage() {
     const list = [...resultsRaw];
     if (sort === "rating") list.sort((a, b) => b.rating - a.rating);
     if (sort === "reviews") list.sort((a, b) => b.reviewCount - a.reviewCount);
-    if (sort === "response") list.sort((a, b) => parseResponse(a.responseTime) - parseResponse(b.responseTime));
+    if (sort === "response")
+      list.sort((a, b) => parseResponse(a.responseTime) - parseResponse(b.responseTime));
     return list;
   }, [resultsRaw, sort]);
 
@@ -91,33 +94,84 @@ export default function SearchPage() {
     category === "all" ? "All pros" : categories.find((c) => c.slug === category)?.name || "Pros"
   }${location ? ` in ${location}` : ""}`;
 
+  const activeChips = [
+    minRating > 0 && { label: `${minRating}+ rated`, clear: () => setMinRating(0) },
+    maxResponse > 0 && {
+      label: `≤ ${maxResponse < 60 ? maxResponse + "min" : maxResponse / 60 + "h"}`,
+      clear: () => setMaxResponse(0),
+    },
+    emergencyOnly && { label: "Emergency", clear: () => setEmergencyOnly(false) },
+    verifiedOnly && { label: "Verified", clear: () => setVerifiedOnly(false) },
+  ].filter(Boolean);
+
   return (
     <PageShell>
-      {/* Sticky search bar */}
-      <div className="border-b border-soft bg-cream/80 backdrop-blur sticky top-16 lg:top-20 z-30">
+      <div className="border-b border-soft bg-cream/85 backdrop-blur-xl sticky top-16 lg:top-20 z-30">
         <div className="section py-4">
           <SearchBar
             variant="compact"
             initialService={initialService}
             initialLocation={initialLocation}
           />
+          {/* Quick category chip row */}
+          <div className="mt-3 -mx-1 overflow-x-auto">
+            <div className="flex items-center gap-2 px-1 pb-1 w-max">
+              <button
+                onClick={() => setCategory("all")}
+                className={`text-xs font-bold px-3 py-1.5 rounded-full whitespace-nowrap border transition ${
+                  category === "all"
+                    ? "bg-charcoal text-white border-charcoal"
+                    : "bg-white text-charcoal/70 border-soft hover:border-charcoal/30"
+                }`}
+              >
+                All
+              </button>
+              {categories.map((c) => (
+                <button
+                  key={c.slug}
+                  onClick={() => setCategory(c.slug)}
+                  className={`text-xs font-bold px-3 py-1.5 rounded-full whitespace-nowrap border transition ${
+                    category === c.slug
+                      ? "bg-charcoal text-white border-charcoal"
+                      : "bg-white text-charcoal/70 border-soft hover:border-charcoal/30"
+                  }`}
+                >
+                  {c.name}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
       <div className="section py-6 lg:py-8">
         <div className="flex items-end justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
               {headerLabel}
             </h1>
             <div className="text-sm text-charcoal/60 mt-1">
-              {results.length} verified pros · sorted by{" "}
+              <span className="num">{results.length}</span> verified pros · sorted by{" "}
               <span className="font-semibold text-charcoal">
                 {sort === "rating" ? "highest rating" : sort === "reviews" ? "most reviews" : "fastest response"}
               </span>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            {activeChips.length > 0 && (
+              <div className="hidden sm:flex items-center gap-1.5">
+                {activeChips.map((c) => (
+                  <button
+                    key={c.label}
+                    onClick={c.clear}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold bg-mint text-trust-700 border border-trust/15 rounded-full pl-2.5 pr-1.5 py-1 hover:bg-trust hover:text-white transition group"
+                  >
+                    {c.label}
+                    <X size={11} />
+                  </button>
+                ))}
+              </div>
+            )}
             <SortDropdown sort={sort} setSort={setSort} />
             <button
               type="button"
@@ -126,6 +180,11 @@ export default function SearchPage() {
             >
               <SlidersHorizontal size={16} />
               Filters
+              {activeChips.length > 0 && (
+                <span className="ml-1 inline-flex items-center justify-center h-5 min-w-[1.25rem] rounded-full bg-trust text-white text-[10px] font-bold px-1">
+                  {activeChips.length}
+                </span>
+              )}
             </button>
             <div className="hidden md:inline-flex items-center bg-white border border-soft rounded-full p-1">
               <button
@@ -151,32 +210,33 @@ export default function SearchPage() {
         </div>
 
         <div className="mt-6 grid lg:grid-cols-[260px_1fr] xl:grid-cols-[280px_1fr] gap-6 lg:gap-8">
-          {/* Sidebar filters */}
-          <aside className="hidden lg:block sticky top-44 self-start">
-            <Filters
-              category={category}
-              setCategory={setCategory}
-              location={location}
-              setLocation={setLocation}
-              minRating={minRating}
-              setMinRating={setMinRating}
-              maxResponse={maxResponse}
-              setMaxResponse={setMaxResponse}
-              emergencyOnly={emergencyOnly}
-              setEmergencyOnly={setEmergencyOnly}
-              verifiedOnly={verifiedOnly}
-              setVerifiedOnly={setVerifiedOnly}
-              clearFilters={clearFilters}
-            />
+          <aside className="hidden lg:block">
+            <div className="sticky top-[15rem]">
+              <Filters
+                category={category}
+                setCategory={setCategory}
+                location={location}
+                setLocation={setLocation}
+                minRating={minRating}
+                setMinRating={setMinRating}
+                maxResponse={maxResponse}
+                setMaxResponse={setMaxResponse}
+                emergencyOnly={emergencyOnly}
+                setEmergencyOnly={setEmergencyOnly}
+                verifiedOnly={verifiedOnly}
+                setVerifiedOnly={setVerifiedOnly}
+                clearFilters={clearFilters}
+              />
+            </div>
           </aside>
 
-          {/* Results */}
-          <div>
+          <div className="min-w-0">
             <div className={`grid gap-5 ${showMap ? "xl:grid-cols-[1fr_360px]" : ""}`}>
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-4 min-w-0">
                 {results.length === 0 && (
                   <div className="card p-10 text-center">
-                    <div className="font-display text-xl font-bold">No pros match those filters.</div>
+                    <SearchIcon size={32} className="text-charcoal/30 mx-auto" />
+                    <div className="mt-3 font-display text-xl font-bold">No pros match those filters.</div>
                     <p className="mt-2 text-sm text-charcoal/60">
                       Try widening your area or removing the rating filter.
                     </p>
@@ -189,15 +249,12 @@ export default function SearchPage() {
                   <ProviderCard key={p.id} provider={p} layout="list" />
                 ))}
               </div>
-              {showMap && results.length > 0 && (
-                <MapPanel providers={results} />
-              )}
+              {showMap && results.length > 0 && <MapPanel providers={results} />}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Mobile filter sheet */}
       {mobileFiltersOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
@@ -291,34 +348,47 @@ function Filters({
                 onChange={() => setCategory(c.slug)}
               />
               <span>{c.name}</span>
-              <span className="text-[11px] text-charcoal/40 ml-auto">{c.count}</span>
+              <span className="text-[11px] text-charcoal/40 ml-auto num">{c.count}</span>
             </label>
           ))}
         </div>
       </FilterGroup>
 
       <FilterGroup label="Location">
-        <input
-          value={location}
-          onChange={(e) => setLocation(e.target.value)}
-          placeholder="Suburb, e.g. Umhlanga"
-          className="input text-sm"
-        />
+        <div className="relative">
+          <MapPin
+            size={14}
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-charcoal/40"
+          />
+          <input
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            placeholder="Suburb, e.g. Umhlanga"
+            className="input pl-9 text-sm"
+          />
+        </div>
       </FilterGroup>
 
       <FilterGroup label="Minimum rating">
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-4 gap-2">
           {RATING_OPTIONS.map((o) => (
             <button
               key={o.value}
               onClick={() => setMinRating(o.value)}
-              className={`text-sm rounded-xl px-3 py-2 border transition ${
+              className={`text-xs rounded-xl px-2 py-2 border transition ${
                 minRating === o.value
                   ? "bg-mint border-trust/30 text-trust-700 font-semibold"
                   : "bg-white border-soft text-charcoal/70 hover:border-charcoal/30"
               }`}
             >
-              {o.value > 0 && <Star size={12} className="inline -mt-0.5 mr-1 text-amber" fill="currentColor" strokeWidth={0} />}
+              {o.value > 0 && (
+                <Star
+                  size={11}
+                  className="inline -mt-0.5 mr-0.5 text-amber"
+                  fill="currentColor"
+                  strokeWidth={0}
+                />
+              )}
               {o.label}
             </button>
           ))}
@@ -388,7 +458,7 @@ function Filters({
 function FilterGroup({ label, children }) {
   return (
     <div className="mt-5 first:mt-5">
-      <div className="text-[11px] font-semibold uppercase tracking-wider text-charcoal/50 mb-2">
+      <div className="text-[11px] font-bold uppercase tracking-wider text-charcoal/55 mb-2">
         {label}
       </div>
       {children}
@@ -415,7 +485,7 @@ function SortDropdown({ sort, setSort }) {
         <ChevronDown size={14} />
       </button>
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-soft rounded-2xl shadow-cardHover z-30 overflow-hidden">
+        <div className="absolute right-0 top-full mt-2 w-56 bg-white border border-soft rounded-2xl shadow-cardLg z-30 overflow-hidden">
           {options.map((o) => (
             <button
               key={o.v}
@@ -440,7 +510,7 @@ function SortDropdown({ sort, setSort }) {
 function MapPanel({ providers }) {
   return (
     <aside className="hidden xl:block">
-      <div className="sticky top-44 card p-3 overflow-hidden">
+      <div className="sticky top-[15rem] card p-3 overflow-hidden">
         <div className="relative h-[640px] rounded-xl overflow-hidden bg-mint/30">
           <div
             className="absolute inset-0"
@@ -449,7 +519,12 @@ function MapPanel({ providers }) {
                 "linear-gradient(135deg, rgba(18,124,86,0.10) 0%, rgba(255,255,255,0) 60%), repeating-linear-gradient(0deg, rgba(17,24,39,0.05) 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, rgba(17,24,39,0.05) 0 1px, transparent 1px 24px)",
             }}
           />
-          <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 640" fill="none" aria-hidden="true">
+          <svg
+            className="absolute inset-0 w-full h-full"
+            viewBox="0 0 400 640"
+            fill="none"
+            aria-hidden="true"
+          >
             <path d="M0 200 C 100 160, 200 280, 320 180 S 460 100, 460 100" stroke="#127C56" strokeOpacity="0.25" strokeWidth="6" />
             <path d="M60 0 C 100 200, 80 380, 200 640" stroke="#111827" strokeOpacity="0.10" strokeWidth="4" />
             <path d="M280 0 C 220 200, 320 380, 320 640" stroke="#111827" strokeOpacity="0.10" strokeWidth="4" />
@@ -474,12 +549,19 @@ function MapPanel({ providers }) {
                 className="absolute -translate-x-1/2 -translate-y-full group"
                 style={{ left: pos.x, top: pos.y }}
               >
+                <span
+                  className="absolute -inset-2 rounded-full"
+                  style={{
+                    background: `${p.coverColor}33`,
+                    animation: `pulseRing 2.4s ease-out infinite`,
+                  }}
+                />
                 <div
-                  className="px-2.5 py-1.5 rounded-full text-[11px] font-bold text-white shadow-soft flex items-center gap-1 hover:scale-105 transition cursor-pointer"
+                  className="relative px-2.5 py-1.5 rounded-full text-[11px] font-bold text-white shadow-cardLg flex items-center gap-1 hover:scale-110 transition cursor-pointer"
                   style={{ background: p.coverColor }}
                 >
                   <Star size={11} fill="currentColor" strokeWidth={0} />
-                  {p.rating.toFixed(1)}
+                  <span className="num">{p.rating.toFixed(1)}</span>
                 </div>
                 <div className="w-2 h-2 rounded-full mx-auto mt-0.5" style={{ background: p.coverColor }} />
               </div>
@@ -494,16 +576,17 @@ function MapPanel({ providers }) {
 
           <div className="absolute bottom-3 left-3 right-3 bg-white rounded-xl border border-soft p-3 shadow-card flex items-center gap-3">
             <div className="w-10 h-10 rounded-lg overflow-hidden">
-              <div
-                className="w-full h-full"
-                style={{ background: providers[0].coverColor }}
-              />
+              <div className="w-full h-full" style={{ background: providers[0].coverColor }} />
             </div>
             <div className="min-w-0">
               <div className="text-sm font-semibold truncate">{providers[0].name}</div>
-              <div className="text-[11px] text-charcoal/50">{providers[0].area}</div>
+              <div className="text-[11px] text-charcoal/55 flex items-center gap-1">
+                <Star size={10} className="text-amber" fill="currentColor" strokeWidth={0} />
+                <span className="num">{providers[0].rating.toFixed(1)}</span>
+                <span>· {providers[0].area}</span>
+              </div>
             </div>
-            <span className="ml-auto text-xs font-semibold text-trust-700">View →</span>
+            <span className="ml-auto text-xs font-bold text-trust-700">View →</span>
           </div>
         </div>
       </div>
