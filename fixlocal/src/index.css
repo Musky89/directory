@@ -1,0 +1,106 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-cream text-charcoal font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: rgba(18, 124, 86, 0.18);
+    color: #0B5739;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 select-none whitespace-nowrap;
+  }
+  .btn-primary {
+    @apply btn bg-trust text-white px-5 py-3 shadow-glow hover:bg-trust-600 active:scale-[0.98];
+  }
+  .btn-amber {
+    @apply btn bg-amber text-charcoal px-5 py-3 shadow-amberGlow hover:bg-amber-600 hover:text-white active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn bg-white text-charcoal border border-soft px-5 py-3 hover:border-charcoal/40 hover:shadow-soft active:scale-[0.98];
+  }
+  .btn-dark {
+    @apply btn bg-charcoal text-white px-5 py-3 hover:bg-charcoal/90 active:scale-[0.98];
+  }
+  .btn-whatsapp {
+    @apply btn bg-[#25D366] text-white px-4 py-2.5 hover:bg-[#1ebd5b] shadow-[0_6px_18px_-6px_rgba(37,211,102,0.55)] active:scale-[0.98];
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium border border-soft bg-white text-charcoal/80;
+  }
+  .chip-mint {
+    @apply chip bg-mint border-trust/15 text-trust-700;
+  }
+  .chip-amber {
+    @apply chip bg-amber-50 border-amber/30 text-amber-600;
+  }
+  .card {
+    @apply bg-white border border-soft rounded-2xl shadow-card transition-all duration-200;
+  }
+  .card-hover {
+    @apply hover:shadow-cardHover hover:-translate-y-0.5;
+  }
+  .input {
+    @apply w-full bg-white border border-soft rounded-xl px-4 py-3 text-sm placeholder:text-charcoal/40 focus:outline-none focus:ring-2 focus:ring-trust/30 focus:border-trust/40 transition;
+  }
+  .section {
+    @apply max-w-7xl mx-auto px-5 sm:px-6 lg:px-8;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-trust-700 bg-mint border border-trust/15 rounded-full px-3 py-1;
+  }
+  .h-display {
+    @apply font-display text-display-1 text-charcoal;
+  }
+  .h-section {
+    @apply font-display text-display-2 text-charcoal;
+  }
+  .divider-soft {
+    @apply border-t border-soft;
+  }
+}
+
+/* Scrollbar polish */
+@media (min-width: 768px) {
+  *::-webkit-scrollbar {
+    height: 10px;
+    width: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgba(17, 24, 39, 0.15);
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(17, 24, 39, 0.3);
+  }
+}
+
+/* Subtle gradient utility for hero */
+.hero-bg {
+  background:
+    radial-gradient(70% 60% at 80% 0%, rgba(231, 246, 239, 0.85) 0%, rgba(231, 246, 239, 0) 60%),
+    radial-gradient(60% 40% at 0% 30%, rgba(246, 166, 35, 0.10) 0%, rgba(246, 166, 35, 0) 60%),
+    #F8F5EF;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(17, 24, 39, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
