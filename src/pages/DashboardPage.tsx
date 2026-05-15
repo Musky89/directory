@@ -80,7 +80,7 @@ export function DashboardPage() {
             </div>
             <label className="self-start">
               <span className="sr-only">Date range</span>
-              <select className="rounded-full border border-border-ui bg-white px-4 py-2 text-sm font-semibold text-charcoal outline-none ring-primary/25 focus:ring-2">
+              <select className="rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-charcoal outline-none ring-primary/25 focus:ring-2">
                 <option>May 1 – May 31</option>
                 <option>Apr 1 – Apr 30</option>
               </select>
@@ -95,10 +95,10 @@ export function DashboardPage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
-            <div className="rounded-2xl border border-border-ui bg-white p-6 shadow-sm">
+            <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="font-display text-lg font-bold text-charcoal">Profile performance</h2>
-                <select className="rounded-full border border-border-ui bg-page px-3 py-1.5 text-xs font-bold text-charcoal/70 outline-none">
+                <select className="rounded-full border border-border bg-page px-3 py-1.5 text-xs font-bold text-charcoal/70 outline-none">
                   <option>Views</option>
                 </select>
               </div>
@@ -125,7 +125,7 @@ export function DashboardPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-border-ui bg-white p-6 shadow-sm">
+            <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
               <h2 className="font-display text-lg font-bold text-charcoal">Profile completeness</h2>
               <p className="mt-2 font-display text-4xl font-extrabold text-navy">85%</p>
               <ul className="mt-3 space-y-2 text-sm text-charcoal/70">
@@ -150,9 +150,9 @@ export function DashboardPage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
-            <div className="rounded-2xl border border-border-ui bg-white p-6 shadow-sm">
+            <div className="rounded-2xl border border-border bg-white p-6 shadow-sm">
               <h2 className="font-display text-lg font-bold text-charcoal">Recent activity</h2>
-              <ul className="mt-4 divide-y divide-border-ui">
+              <ul className="mt-4 divide-y divide-border">
                 {[
                   ['New WhatsApp click', 'Burst pipe in La Lucia', '2m ago'],
                   ['New review received', '5 stars from Tshepo M.', '1h ago'],
@@ -182,11 +182,11 @@ export function DashboardPage() {
           <div className="flex flex-wrap gap-2">
             <Link
               to="/p/kings-plumbing"
-              className="rounded-full border border-border-ui bg-white px-4 py-2 text-sm font-bold text-charcoal hover:border-primary/35"
+              className="rounded-full border border-border bg-white px-4 py-2 text-sm font-bold text-charcoal hover:border-primary/35"
             >
               View public profile
             </Link>
-            <Link to="/search" className="rounded-full border border-border-ui bg-white px-4 py-2 text-sm font-bold text-charcoal/70 hover:border-primary/35">
+            <Link to="/search" className="rounded-full border border-border bg-white px-4 py-2 text-sm font-bold text-charcoal/70 hover:border-primary/35">
               Preview search appearance
             </Link>
           </div>

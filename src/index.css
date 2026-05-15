@@ -1,38 +1,145 @@
 @import 'tailwindcss';
 
 @theme {
+  /* Typography */
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Manrope', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
 
+  /* Neutrals — cooler, more “product” */
+  --color-ink: #070b12;
   --color-charcoal: #111827;
+  --color-muted: #64748b;
+  --color-subtle: #94a3b8;
+
   --color-cream: #f8f5ef;
+  --color-page: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f4f8;
+  --color-surface-3: #e8edf4;
+
+  --color-border: #e2e8f0;
+  --color-border-ui: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* Brand */
   --color-trust: #127c56;
   --color-trust-dark: #0e6344;
   --color-mint: #e7f6ef;
-  --color-amber: #f6a623;
-  --color-amber-dark: #d99112;
-  --color-border: #e5e0d8;
+  --color-primary: #12b76a;
+  --color-primary-bright: #22c55e;
+  --color-primary-dark: #0d9c5a;
+  --color-primary-glow: rgb(18 183 106 / 0.35);
+
+  --color-navy: #0b1220;
+  --color-navy-mid: #111b2e;
+  --color-navy-deep: #060a10;
+
+  --color-amber: #f5a524;
+  --color-amber-dark: #d97706;
+  --color-featured: #fffbeb;
+  --color-featured-border: #fde68a;
+
+  --color-whatsapp: #25d366;
   --color-white: #ffffff;
 
-  /* Design system (visual reference) */
-  --color-navy: #0f172a;
-  --color-navy-deep: #0b1220;
-  --color-page: #f9fafb;
-  --color-primary: #16a34a;
-  --color-primary-dark: #15803d;
-  --color-featured: #fff9e6;
-  --color-border-ui: #e5e7eb;
-  --color-whatsapp: #25d366;
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgb(7 11 18 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(7 11 18 / 0.05), 0 4px 12px rgb(7 11 18 / 0.04);
+  --shadow-md: 0 4px 6px rgb(7 11 18 / 0.03), 0 12px 32px rgb(7 11 18 / 0.08);
+  --shadow-lg: 0 8px 16px rgb(7 11 18 / 0.06), 0 24px 48px rgb(7 11 18 / 0.1);
+  --shadow-xl: 0 24px 64px rgb(7 11 18 / 0.14);
+  --shadow-card: 0 1px 2px rgb(7 11 18 / 0.04), 0 10px 28px rgb(7 11 18 / 0.06);
+  --shadow-float: 0 4px 14px rgb(7 11 18 / 0.07), 0 28px 56px rgb(7 11 18 / 0.09);
+  --shadow-glow-primary: 0 12px 36px -8px rgb(34 197 94 / 0.38);
+  --shadow-inner-soft: inset 0 1px 1px rgb(255 255 255 / 0.7), inset 0 -1px 2px rgb(7 11 18 / 0.045);
 
-  --shadow-card: 0 1px 2px rgb(17 24 39 / 0.04), 0 8px 24px rgb(17 24 39 / 0.06);
-  --shadow-float: 0 4px 14px rgb(17 24 39 / 0.08), 0 24px 48px rgb(17 24 39 / 0.06);
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.125rem;
+  --radius-xl: 1.375rem;
+  --radius-2xl: 1.75rem;
+  --radius-3xl: 2rem;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-page text-charcoal font-sans antialiased;
+    @apply bg-page font-sans text-charcoal antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  ::selection {
+    background: rgb(18 183 106 / 0.18);
+    color: var(--color-ink);
+  }
+}
+
+/* Decorative utilities */
+@layer utilities {
+  .fixlocal-mesh {
+    background-color: #f6f7f9;
+    background-image:
+      radial-gradient(at 0% 0%, rgb(18 183 106 / 0.07) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgb(59 130 246 / 0.06) 0px, transparent 45%),
+      radial-gradient(at 100% 100%, rgb(18 183 106 / 0.05) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgb(245 165 36 / 0.06) 0px, transparent 45%);
+  }
+  .fixlocal-dots {
+    background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .fixlocal-dots-dark {
+    background-image: radial-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .text-gradient-brand {
+    background: linear-gradient(135deg, #12b76a 0%, #059669 45%, #0d9488 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@layer components {
+  .fl-glass {
+    @apply border border-white/70 bg-white/75 shadow-lg backdrop-blur-xl backdrop-saturate-150;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.6) inset,
+      0 24px 48px -12px rgb(7 11 18 / 0.12);
+  }
+  .fl-glass-dark {
+    @apply border border-white/10 bg-white/5 shadow-xl backdrop-blur-xl;
+  }
+  .fl-input {
+    @apply w-full rounded-2xl border border-border bg-surface-2/90 py-3.5 pl-12 pr-4 text-[15px] font-medium text-ink shadow-inner-soft outline-none transition duration-200 placeholder:text-subtle focus:border-primary/40 focus:bg-surface focus:ring-4 focus:ring-primary/12;
+  }
+  .fl-btn-primary {
+    @apply relative inline-flex items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-primary-bright to-primary px-6 py-3.5 text-[15px] font-bold text-white shadow-md transition duration-300;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.22) inset,
+      0 12px 28px -6px var(--color-primary-glow);
+  }
+  .fl-btn-primary:hover {
+    @apply -translate-y-0.5 brightness-[1.03];
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.25) inset,
+      0 16px 40px -8px var(--color-primary-glow);
+  }
+  .fl-btn-primary:active {
+    @apply translate-y-0;
+  }
+  .fl-btn-secondary {
+    @apply inline-flex items-center justify-center rounded-2xl border border-border-strong bg-surface py-3.5 text-[15px] font-bold text-charcoal shadow-sm transition duration-200 hover:border-primary/35 hover:bg-surface-2 hover:shadow-md;
+  }
+  .fl-section-kicker {
+    @apply inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-muted shadow-xs backdrop-blur-sm;
+  }
+  .fl-card-elevated {
+    @apply rounded-[1.75rem] border border-border bg-surface shadow-lg;
+    box-shadow:
+      var(--shadow-sm),
+      0 0 0 1px rgb(255 255 255 / 0.6) inset;
   }
 }

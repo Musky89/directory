@@ -63,18 +63,18 @@ export function ProviderProfilePage() {
             <span aria-hidden="true">←</span> Back to results
           </Link>
           <div className="flex gap-2">
-            <button type="button" className="rounded-full border border-border-ui bg-white px-4 py-2 text-sm font-semibold text-charcoal/70 hover:border-primary/35">
+            <button type="button" className="rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-charcoal/70 hover:border-primary/35">
               Share
             </button>
-            <button type="button" className="rounded-full border border-border-ui bg-white px-4 py-2 text-sm font-semibold text-charcoal/70 hover:border-primary/35">
+            <button type="button" className="rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-charcoal/70 hover:border-primary/35">
               Save
             </button>
           </div>
         </div>
 
-        <section className="mt-6 overflow-hidden rounded-[1.75rem] border border-border-ui bg-white shadow-float">
+        <section className="mt-6 overflow-hidden rounded-[1.75rem] border border-border bg-white shadow-xl">
           <div className="grid gap-6 p-6 lg:grid-cols-[320px_1fr_320px] lg:items-start lg:p-8">
-            <div className="overflow-hidden rounded-2xl ring-1 ring-border-ui">
+            <div className="overflow-hidden rounded-2xl ring-1 ring-border">
               <img src={heroImg} alt="" className="aspect-[4/5] w-full object-cover sm:aspect-[3/4] lg:h-full lg:min-h-[360px]" loading="lazy" />
             </div>
 
@@ -126,20 +126,20 @@ export function ProviderProfilePage() {
                 </a>
                 <a
                   href={telLink(provider.phone)}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-border-ui bg-white py-3.5 text-sm font-extrabold text-charcoal hover:border-primary/35"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-white py-3.5 text-sm font-extrabold text-charcoal hover:border-primary/35"
                 >
                   Call
                 </a>
                 <button
                   type="button"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-border-ui bg-white py-3.5 text-sm font-extrabold text-charcoal hover:border-primary/35"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-white py-3.5 text-sm font-extrabold text-charcoal hover:border-primary/35"
                 >
                   Request quote
                 </button>
               </div>
             </div>
 
-            <aside className="rounded-2xl border border-border-ui bg-page p-5">
+            <aside className="rounded-2xl border border-border bg-page p-5">
               <p className="font-display text-base font-bold text-charcoal">Why people trust {provider.name.split(' ')[0]}</p>
               <ul className="mt-4 space-y-3 text-sm text-charcoal/75">
                 {bullets.map((b) => (
@@ -149,7 +149,7 @@ export function ProviderProfilePage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-4 rounded-xl border border-border-ui bg-white p-3 text-xs leading-relaxed text-charcoal/60">
+              <div className="mt-4 rounded-xl border border-border bg-white p-3 text-xs leading-relaxed text-charcoal/60">
                 No unresolved complaints on file. If something goes wrong, we help you escalate fairly.
               </div>
               <button type="button" className="mt-4 text-sm font-bold text-primary hover:underline">
@@ -158,7 +158,7 @@ export function ProviderProfilePage() {
             </aside>
           </div>
 
-          <div className="border-t border-border-ui px-4 sm:px-8">
+          <div className="border-t border-border px-4 sm:px-8">
             <div className="flex gap-2 overflow-x-auto py-3">
               {tabs.map((t) => (
                 <button
@@ -176,7 +176,7 @@ export function ProviderProfilePage() {
             </div>
           </div>
 
-          <div className="grid gap-8 border-t border-border-ui p-6 sm:p-8 lg:grid-cols-[1fr_1fr_320px]">
+          <div className="grid gap-8 border-t border-border p-6 sm:p-8 lg:grid-cols-[1fr_1fr_320px]">
             {tab === 'overview' && (
               <>
                 <div>
@@ -185,7 +185,7 @@ export function ProviderProfilePage() {
                   <h3 className="mt-8 font-display text-base font-bold text-charcoal">Areas we serve</h3>
                   <p className="mt-2 text-sm text-charcoal/70">{provider.areasServed.join(' · ')}</p>
                   <h3 className="mt-8 font-display text-base font-bold text-charcoal">Business hours</h3>
-                  <ul className="mt-3 divide-y divide-border-ui rounded-xl border border-border-ui bg-white">
+                  <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-white">
                     {provider.hours.map((h) => (
                       <li key={h.day} className="flex justify-between gap-4 px-4 py-3 text-sm">
                         <span className="font-semibold text-charcoal">{h.day}</span>
@@ -201,7 +201,7 @@ export function ProviderProfilePage() {
                   <h2 className="font-display text-lg font-bold text-charcoal">Services</h2>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {provider.services.map((s) => (
-                      <span key={s} className="rounded-full border border-border-ui bg-page px-3 py-1 text-sm font-semibold text-charcoal/70">
+                      <span key={s} className="rounded-full border border-border bg-page px-3 py-1 text-sm font-semibold text-charcoal/70">
                         {s}
                       </span>
                     ))}
@@ -216,20 +216,20 @@ export function ProviderProfilePage() {
                   <div className="mt-3 grid grid-cols-3 gap-2">
                     {(provider.workPhotoUrls ?? [providerThumbUrl(provider), providerThumbUrl(provider), providerThumbUrl(provider)]).map(
                       (src, i) => (
-                        <img key={i} src={src} alt="" className="aspect-square rounded-xl object-cover ring-1 ring-border-ui" loading="lazy" />
+                        <img key={i} src={src} alt="" className="aspect-square rounded-xl object-cover ring-1 ring-border" loading="lazy" />
                       ),
                     )}
                   </div>
                 </div>
 
-                <aside className="rounded-2xl border border-border-ui bg-white p-5 shadow-sm">
+                <aside className="rounded-2xl border border-border bg-white p-5 shadow-sm">
                   <h2 className="font-display text-lg font-bold text-charcoal">Price guide</h2>
                   <ul className="mt-4 space-y-3 text-sm">
                     {(provider.priceGuide ?? [
                       { label: 'Typical call-out', range: callout },
                       { label: 'Standard repair', range: 'Quoted on site' },
                     ]).map((row) => (
-                      <li key={row.label} className="flex items-center justify-between gap-3 border-b border-border-ui pb-3 last:border-0 last:pb-0">
+                      <li key={row.label} className="flex items-center justify-between gap-3 border-b border-border pb-3 last:border-0 last:pb-0">
                         <span className="text-charcoal/65">{row.label}</span>
                         <span className="font-bold text-charcoal">{row.range}</span>
                       </li>
@@ -245,7 +245,7 @@ export function ProviderProfilePage() {
                 <h2 className="font-display text-lg font-bold text-charcoal">Services</h2>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {provider.services.map((s) => (
-                    <span key={s} className="rounded-full border border-border-ui bg-page px-3 py-1.5 text-sm font-semibold">
+                    <span key={s} className="rounded-full border border-border bg-page px-3 py-1.5 text-sm font-semibold">
                       {s}
                     </span>
                   ))}
@@ -258,7 +258,7 @@ export function ProviderProfilePage() {
                 <h2 className="font-display text-lg font-bold text-charcoal">Work photos</h2>
                 <div className="mt-4 grid gap-3 sm:grid-cols-3">
                   {(provider.workPhotoUrls ?? [providerThumbUrl(provider)]).map((src, i) => (
-                    <img key={i} src={src} alt="" className="aspect-[4/3] rounded-2xl object-cover ring-1 ring-border-ui" loading="lazy" />
+                    <img key={i} src={src} alt="" className="aspect-[4/3] rounded-2xl object-cover ring-1 ring-border" loading="lazy" />
                   ))}
                 </div>
               </div>

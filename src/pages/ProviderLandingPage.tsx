@@ -28,7 +28,7 @@ export function ProviderLandingPage() {
 
   return (
     <div className="bg-page">
-      <section className="border-b border-border-ui bg-white">
+      <section className="border-b border-border bg-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-20">
           <div className="order-2 lg:order-1">
             <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight text-charcoal sm:text-5xl">
@@ -63,7 +63,7 @@ export function ProviderLandingPage() {
                   icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />,
                 },
               ].map((x) => (
-                <div key={x.title} className="rounded-2xl border border-border-ui bg-page p-5">
+                <div key={x.title} className="rounded-2xl border border-border bg-page p-5">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                       {x.icon}
@@ -84,7 +84,7 @@ export function ProviderLandingPage() {
               </Link>
               <a
                 href="#pricing"
-                className="inline-flex items-center justify-center rounded-xl border border-border-ui bg-white px-6 py-3.5 text-sm font-extrabold text-charcoal hover:border-primary/35"
+                className="inline-flex items-center justify-center rounded-xl border border-border bg-white px-6 py-3.5 text-sm font-extrabold text-charcoal hover:border-primary/35"
               >
                 View pricing
               </a>
@@ -97,7 +97,7 @@ export function ProviderLandingPage() {
         </div>
       </section>
 
-      <section id="pricing" className="scroll-mt-28 border-b border-border-ui py-14 sm:py-20">
+      <section id="pricing" className="scroll-mt-28 border-b border-border py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-display text-2xl font-bold text-charcoal sm:text-3xl">Simple plans. No contracts.</h2>
@@ -145,14 +145,14 @@ export function ProviderLandingPage() {
         </div>
       </section>
 
-      <section className="border-b border-border-ui bg-white py-14 sm:py-20">
+      <section className="border-b border-border bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center font-display text-2xl font-bold text-charcoal sm:text-3xl">FAQ</h2>
           <div className="mt-8 space-y-3">
             {faqs.map((f, i) => {
               const open = openFaq === i
               return (
-                <div key={f.q} className="overflow-hidden rounded-2xl border border-border-ui bg-page">
+                <div key={f.q} className="overflow-hidden rounded-2xl border border-border bg-page">
                   <button
                     type="button"
                     onClick={() => setOpenFaq(open ? -1 : i)}
@@ -161,7 +161,7 @@ export function ProviderLandingPage() {
                     <span className="font-semibold text-charcoal">{f.q}</span>
                     <span className="text-charcoal/45">{open ? '−' : '+'}</span>
                   </button>
-                  {open && <p className="border-t border-border-ui px-5 pb-4 pt-0 text-sm leading-relaxed text-charcoal/70">{f.a}</p>}
+                  {open && <p className="border-t border-border px-5 pb-4 pt-0 text-sm leading-relaxed text-charcoal/70">{f.a}</p>}
                 </div>
               )
             })}

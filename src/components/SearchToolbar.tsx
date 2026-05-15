@@ -27,24 +27,22 @@ export function SearchToolbar() {
     const next = new URLSearchParams(params)
     if (location.trim()) next.set('location', location.trim())
     else next.delete('location')
-
     if (urgency) next.set('urgency', urgency)
     else next.delete('urgency')
-
     if (categoryId === 'all') next.delete('category')
     else {
       const cat = categories.find((c) => c.id === categoryId)
       if (cat) next.set('category', cat.slug)
     }
-
     navigate({ pathname: '/search', search: next.toString() })
   }
 
   return (
-    <div className="border-b border-white/10 bg-navy-deep">
+    <div className="relative border-b border-white/10 bg-gradient-to-r from-navy-deep via-navy to-navy-mid shadow-lg">
+      <div className="fixlocal-dots-dark pointer-events-none absolute inset-0 opacity-40" />
       <form
         onSubmit={onSubmit}
-        className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-3 sm:px-6 lg:px-8"
+        className="relative mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-3 sm:px-6 lg:px-10"
       >
         <label className="sr-only" htmlFor="what-fix">
           What needs fixing?
@@ -53,7 +51,7 @@ export function SearchToolbar() {
           id="what-fix"
           value={categoryId}
           onChange={(e) => setCategoryId(e.target.value)}
-          className="min-h-[48px] flex-1 rounded-xl border border-white/10 bg-white px-3 text-sm font-medium text-charcoal outline-none ring-2 ring-transparent focus:ring-primary/40"
+          className="min-h-[52px] flex-1 cursor-pointer rounded-2xl border border-white/10 bg-surface/95 px-4 text-[14px] font-semibold text-ink shadow-inner-soft outline-none ring-0 transition hover:bg-surface focus:ring-4 focus:ring-primary/20"
         >
           <option value="all">What needs fixing?</option>
           {categories.map((c) => (
@@ -71,7 +69,7 @@ export function SearchToolbar() {
           value={location}
           onChange={(e) => setLocation(e.target.value)}
           placeholder="Where?"
-          className="min-h-[48px] flex-1 rounded-xl border border-white/10 bg-white px-3 text-sm font-medium text-charcoal outline-none ring-2 ring-transparent placeholder:text-charcoal/40 focus:ring-primary/40"
+          className="min-h-[52px] flex-1 rounded-2xl border border-white/10 bg-surface/95 px-4 text-[14px] font-semibold text-ink shadow-inner-soft outline-none placeholder:text-subtle ring-0 transition focus:ring-4 focus:ring-primary/20"
         />
 
         <label className="sr-only" htmlFor="urgency-fix">
@@ -81,7 +79,7 @@ export function SearchToolbar() {
           id="urgency-fix"
           value={urgency}
           onChange={(e) => setUrgency(e.target.value as Urgency)}
-          className="min-h-[48px] w-full rounded-xl border border-white/10 bg-white px-3 text-sm font-medium text-charcoal outline-none ring-2 ring-transparent focus:ring-primary/40 sm:max-w-[200px]"
+          className="min-h-[52px] w-full cursor-pointer rounded-2xl border border-white/10 bg-surface/95 px-4 text-[14px] font-semibold text-ink shadow-inner-soft outline-none ring-0 transition focus:ring-4 focus:ring-primary/20 sm:max-w-[220px]"
         >
           <option value="emergency">Emergency</option>
           <option value="today">Today</option>
@@ -90,7 +88,7 @@ export function SearchToolbar() {
 
         <button
           type="submit"
-          className="min-h-[48px] shrink-0 rounded-xl bg-primary px-6 text-sm font-bold text-white shadow-sm transition hover:bg-primary-dark sm:px-8"
+          className="min-h-[52px] shrink-0 rounded-2xl bg-gradient-to-b from-primary-bright to-primary px-8 text-[14px] font-extrabold text-white shadow-lg shadow-primary/25 transition hover:-translate-y-0.5 hover:brightness-[1.03] active:translate-y-0"
         >
           Update
         </button>
