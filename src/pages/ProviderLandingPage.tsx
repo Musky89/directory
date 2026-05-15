@@ -2,22 +2,24 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PricingCard } from '../components/PricingCard'
 
+const IMG_TRADIE = 'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1100&q=80'
+
 const faqs = [
   {
     q: 'Do I pay per lead?',
-    a: 'No funny bidding wars on FixLocal. You choose a simple monthly plan for visibility and tools. Homeowners contact you directly.',
+    a: 'No auctions. You pick a monthly plan for visibility and tools — homeowners contact you directly on WhatsApp.',
   },
   {
     q: 'What does verification include?',
-    a: 'We check business details, IDs where needed, and keep an eye on review patterns. It’s not a guarantee of workmanship — always do your own checks too.',
+    a: 'We verify identity and business details where possible, and monitor reviews for patterns that look off.',
   },
   {
-    q: 'Can I start free?',
-    a: 'Yes. The Free plan gets you a basic profile so you can see how enquiries come in before you upgrade.',
+    q: 'Can I cancel anytime?',
+    a: 'Yes. Plans are month-to-month unless you choose an annual discount later.',
   },
   {
     q: 'How do WhatsApp clicks work?',
-    a: 'We track taps so you can see what’s working in your dashboard. You reply on your own number — customers prefer it.',
+    a: 'We count taps so you can see what’s converting. You reply on your own number — customers prefer it.',
   },
 ]
 
@@ -25,196 +27,132 @@ export function ProviderLandingPage() {
   const [openFaq, setOpenFaq] = useState(0)
 
   return (
-    <div className="bg-cream">
-      <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-mint/40 to-cream">
-        <div className="pointer-events-none absolute -right-20 top-0 h-72 w-72 rounded-full bg-amber/25 blur-3xl" />
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-wider text-trust">For trades & repair businesses</p>
-            <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight text-charcoal sm:text-5xl">
-              Get found by customers in your area
+    <div className="bg-page">
+      <section className="border-b border-border-ui bg-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-20">
+          <div className="order-2 lg:order-1">
+            <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight text-charcoal sm:text-5xl">
+              Get found by customers in your area.
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-charcoal/70 sm:text-xl">
-              FixLocal is built around how South Africans actually book trades: WhatsApp, voice notes, photos and a bit
-              of trust. Your profile does the heavy lifting before you even say “howzit”.
+            <p className="mt-5 text-lg leading-relaxed text-charcoal/70">
+              A professional profile that builds trust, brings you WhatsApp enquiries and helps your business grow.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              {[
+                {
+                  title: 'Look professional',
+                  body: 'Build trust with a verified business profile and clear service tags.',
+                  icon: (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  ),
+                },
+                {
+                  title: 'More enquiries',
+                  body: 'Get WhatsApp messages from homeowners searching your suburbs.',
+                  icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />,
+                },
+                {
+                  title: 'Collect reviews',
+                  body: 'Build your reputation with job-tagged feedback after completed work.',
+                  icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />,
+                },
+                {
+                  title: 'Affordable',
+                  body: 'Plans from R99/month — no long contracts in the way.',
+                  icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />,
+                },
+              ].map((x) => (
+                <div key={x.title} className="rounded-2xl border border-border-ui bg-page p-5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                      {x.icon}
+                    </svg>
+                  </div>
+                  <p className="mt-3 font-display text-base font-bold text-charcoal">{x.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-charcoal/65">{x.body}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Link
                 to="/dashboard"
-                className="inline-flex items-center justify-center rounded-xl bg-trust px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-trust-dark"
+                className="inline-flex items-center justify-center rounded-xl bg-primary px-6 py-3.5 text-sm font-extrabold text-white shadow-sm hover:bg-primary-dark"
               >
                 Create your profile
               </Link>
               <a
                 href="#pricing"
-                className="inline-flex items-center justify-center rounded-xl border border-border bg-white px-6 py-3.5 text-sm font-bold text-charcoal transition hover:border-trust/40"
+                className="inline-flex items-center justify-center rounded-xl border border-border-ui bg-white px-6 py-3.5 text-sm font-extrabold text-charcoal hover:border-primary/35"
               >
-                Compare plans
+                View pricing
               </a>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section className="border-b border-border bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-bold text-charcoal sm:text-3xl">Why list with us</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                title: 'WhatsApp-first enquiries',
-                body: 'One tap from your profile to your chat — where quotes actually happen.',
-              },
-              {
-                title: 'Reviews that read properly',
-                body: 'Job-tagged feedback helps good operators stand out from fly-by-nights.',
-              },
-              {
-                title: 'Affordable visibility',
-                body: 'Start free, then step up when you want more reach and dashboard insights.',
-              },
-            ].map((b) => (
-              <div key={b.title} className="rounded-2xl border border-border bg-cream/50 p-6 shadow-sm">
-                <h3 className="font-display text-lg font-bold text-charcoal">{b.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-charcoal/65">{b.body}</p>
-              </div>
-            ))}
+          <div className="order-1 overflow-hidden rounded-[1.75rem] ring-1 ring-black/5 lg:order-2">
+            <img src={IMG_TRADIE} alt="" className="aspect-[4/5] w-full object-cover sm:aspect-[16/11] lg:aspect-[4/5]" loading="lazy" />
           </div>
         </div>
       </section>
 
-      <section id="pricing" className="scroll-mt-24 border-b border-border bg-cream py-14 sm:py-20">
+      <section id="pricing" className="scroll-mt-28 border-b border-border-ui py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-2xl font-bold text-charcoal sm:text-3xl">Straightforward pricing</h2>
-            <p className="mt-3 text-charcoal/65">ZAR per month, billed monthly. Cancel anytime — we’re not locking you into nonsense.</p>
+            <h2 className="font-display text-2xl font-bold text-charcoal sm:text-3xl">Simple plans. No contracts.</h2>
+            <p className="mt-3 text-charcoal/65">Pick what matches your pipeline — upgrade when enquiries pick up.</p>
           </div>
+
           <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             <PricingCard
               name="Free"
               price="R0"
-              period=""
-              description="Try the platform and collect your first reviews."
-              features={['Basic profile', 'WhatsApp & call button', 'Limited photos', 'Standard search placement']}
-              ctaLabel="Start free"
+              description="Basic listing for your business."
+              features={['Business name & contact', 'Service area', 'Basic profile']}
+              checkTone="neutral"
+              ctaVariant="outline"
+              ctaLabel="Get started"
             />
             <PricingCard
-              name="Starter"
-              price="R49"
-              description="For sole traders who want a sharper profile."
-              features={['Everything in Free', 'Extra service tags', 'Lead & click insights (30 days)', 'Review invites']}
-              ctaLabel="Choose Starter"
+              name="Verified"
+              planBadge="Verified"
+              price="R99"
+              description="Build trust and get found."
+              features={['Verified badge', 'Photos & services', 'WhatsApp button', 'Collect reviews']}
+              ctaLabel="Get started"
             />
             <PricingCard
               name="Pro"
-              price="R99"
-              description="For busy teams that live on WhatsApp."
-              features={['Everything in Starter', 'Priority search placement', 'Gallery & hours highlights', 'Response time badge']}
-              highlighted
-              ctaLabel="Choose Pro"
+              planBadge="Pro"
+              planBadgeTone="amber"
+              price="R199"
+              description="Get more visibility & enquiries."
+              features={['Everything in Verified', 'Higher search ranking', 'Profile insights', 'Response time tracking']}
+              ctaLabel="Get started"
             />
             <PricingCard
               name="Featured"
-              price="R199"
-              description="Dominate your category in selected suburbs."
-              features={['Everything in Pro', 'Homepage & category features', 'Map pin emphasis', 'Quarterly profile review call']}
-              ctaLabel="Choose Featured"
+              planBadge="Featured"
+              planBadgeTone="yellow"
+              price="R399"
+              description="Stand out in your area."
+              features={['Everything in Pro', 'Featured in top results', '“Available today” badge', 'Priority support']}
+              ctaLabel="Get started"
+              className="border-amber/45 shadow-lg ring-2 ring-amber/25"
             />
           </div>
         </div>
       </section>
 
-      <section className="border-b border-border bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-bold text-charcoal sm:text-3xl">Feature comparison</h2>
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-border shadow-sm">
-            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-              <thead>
-                <tr className="bg-cream/80">
-                  <th className="border-b border-border px-4 py-3 font-display text-charcoal">Feature</th>
-                  {['Free', 'Starter', 'Pro', 'Featured'].map((h) => (
-                    <th key={h} className="border-b border-border px-4 py-3 font-display text-charcoal">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="text-charcoal/75">
-                {[
-                  ['WhatsApp & call CTAs', true, true, true, true],
-                  ['Verified badge eligible', false, true, true, true],
-                  ['Click & lead analytics', false, true, true, true],
-                  ['Featured placements', false, false, false, true],
-                  ['Profile completion coach', true, true, true, true],
-                ].map((row) => (
-                  <tr key={String(row[0])} className="odd:bg-white even:bg-cream/40">
-                    <td className="border-b border-border px-4 py-3 font-medium text-charcoal">{row[0]}</td>
-                    {row.slice(1).map((cell, i) => (
-                      <td key={i} className="border-b border-border px-4 py-3">
-                        {typeof cell === 'boolean' ? (
-                          cell ? (
-                            <span className="text-trust">✓</span>
-                          ) : (
-                            <span className="text-charcoal/35">—</span>
-                          )
-                        ) : (
-                          cell
-                        )}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-border bg-cream py-14 sm:py-20">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
-          <div>
-            <h2 className="font-display text-2xl font-bold text-charcoal sm:text-3xl">Example profile preview</h2>
-            <p className="mt-3 text-charcoal/65">
-              Clean hierarchy: who you are, what you fix, where you work, proof of work, and a fat green WhatsApp
-              button.
-            </p>
-            <ul className="mt-6 space-y-3 text-sm text-charcoal/70">
-              <li>Hero strip with trade + verification</li>
-              <li>Services as scannable tags</li>
-              <li>Reviews with job context</li>
-              <li>Quote form for customers who prefer typing</li>
-            </ul>
-            <Link to="/p/durban-north-plumbing-co" className="mt-8 inline-flex font-semibold text-trust hover:underline">
-              View live-style demo profile →
-            </Link>
-          </div>
-          <div className="overflow-hidden rounded-[1.75rem] border border-border bg-white shadow-float">
-            <div className="h-28 bg-gradient-to-br from-trust to-trust-dark" />
-            <div className="space-y-3 p-6">
-              <p className="text-xs font-bold uppercase tracking-wide text-charcoal/45">Plumbing</p>
-              <p className="font-display text-xl font-bold text-charcoal">Durban North Plumbing Co.</p>
-              <p className="text-sm text-charcoal/65">4.9 · 186 reviews · Durban North</p>
-              <div className="flex gap-2">
-                <span className="rounded-full bg-mint px-2 py-0.5 text-xs font-semibold text-trust">Verified</span>
-                <span className="rounded-full bg-cream px-2 py-0.5 text-xs font-medium text-charcoal/60">Usually within 20 min</span>
-              </div>
-              <div className="flex gap-2 pt-2">
-                <span className="flex-1 rounded-xl bg-[#25D366] py-2.5 text-center text-xs font-bold text-white">WhatsApp</span>
-                <span className="flex-1 rounded-xl border border-border py-2.5 text-center text-xs font-bold text-charcoal">Call</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-border bg-white py-14 sm:py-20">
+      <section className="border-b border-border-ui bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center font-display text-2xl font-bold text-charcoal sm:text-3xl">FAQ</h2>
           <div className="mt-8 space-y-3">
             {faqs.map((f, i) => {
               const open = openFaq === i
               return (
-                <div key={f.q} className="overflow-hidden rounded-2xl border border-border bg-cream/40">
+                <div key={f.q} className="overflow-hidden rounded-2xl border border-border-ui bg-page">
                   <button
                     type="button"
                     onClick={() => setOpenFaq(open ? -1 : i)}
@@ -223,7 +161,7 @@ export function ProviderLandingPage() {
                     <span className="font-semibold text-charcoal">{f.q}</span>
                     <span className="text-charcoal/45">{open ? '−' : '+'}</span>
                   </button>
-                  {open && <p className="border-t border-border px-5 pb-4 pt-0 text-sm leading-relaxed text-charcoal/70">{f.a}</p>}
+                  {open && <p className="border-t border-border-ui px-5 pb-4 pt-0 text-sm leading-relaxed text-charcoal/70">{f.a}</p>}
                 </div>
               )
             })}
@@ -231,13 +169,13 @@ export function ProviderLandingPage() {
         </div>
       </section>
 
-      <section className="bg-charcoal py-14 text-center sm:py-20">
+      <section className="py-14 text-center sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">Ready to show up where people search?</h2>
-          <p className="mt-3 text-white/65">Create your profile in a few minutes. You can polish it as you go.</p>
+          <h2 className="font-display text-2xl font-bold text-charcoal sm:text-3xl">Ready to show up where people search?</h2>
+          <p className="mt-3 text-charcoal/65">Create your profile in a few minutes — you can polish it as you go.</p>
           <Link
             to="/dashboard"
-            className="mt-8 inline-flex items-center justify-center rounded-xl bg-amber px-8 py-3.5 text-sm font-bold text-charcoal shadow-sm transition hover:bg-amber-dark hover:text-white"
+            className="mt-8 inline-flex items-center justify-center rounded-xl bg-primary px-8 py-3.5 text-sm font-extrabold text-white shadow-sm hover:bg-primary-dark"
           >
             Create profile
           </Link>

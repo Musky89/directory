@@ -1,11 +1,16 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ProviderCard } from '../components/ProviderCard'
-import { SearchBar } from '../components/SearchBar'
-import { TrustBadge } from '../components/TrustBadge'
-import { categories, getCategoryById, providers, type Provider } from '../data/mockData'
-
-type ResponseFilter = 'any' | 'fast' | 'same_day'
+import { SearchResultRow } from '../components/SearchResultRow'
+import { SearchToolbar } from '../components/SearchToolbar'
+import { UrgentHelpBar } from '../components/UrgentHelpBar'
+import {
+  categories,
+  getCategoryById,
+  getProviderTrustTags,
+  providers,
+  type Provider,
+  type Urgency,
+} from '../data/mockData'
 
 function categorySlugToId(slug: string | null): string | null {
   if (!slug) return null
@@ -13,13 +18,10 @@ function categorySlugToId(slug: string | null): string | null {
   return c?.id ?? null
 }
 
-function matchesResponse(p: Provider, f: ResponseFilter) {
-  if (f === 'any') return true
-  const t = p.responseTime.toLowerCase()
-  if (f === 'same_day') return t.includes('same day')
-  if (f === 'fast') {
-    return /\b(15|20|25|30)\s*min\b/i.test(p.responseTime) || t.includes('within 45 min')
-  }
+function matchesUrgencyParam(p: Provider, u: Urgency | null) {
+  if (!u || u === 'week') return true
+  if (u === 'emergency') return p.emergency
+  if (u === 'today') return p.availableToday !== false
   return true
 }
 
@@ -28,34 +30,49 @@ export function SearchResultsPage() {
   const qParam = params.get('q') ?? ''
   const locParam = params.get('location') ?? ''
   const catParam = categorySlugToId(params.get('category'))
+  const urgency = (params.get('urgency') as Urgency | null) ?? 'today'
 
   const [categoryId, setCategoryId] = useState<string | 'all'>(catParam ?? 'all')
-  const [minRating, setMinRating] = useState(0)
-  const [emergencyOnly, setEmergencyOnly] = useState(false)
-  const [verifiedOnly, setVerifiedOnly] = useState(false)
-  const [responseFilter, setResponseFilter] = useState<ResponseFilter>('any')
+  const [availToday, setAvailToday] = useState(true)
+  const [availTomorrow, setAvailTomorrow] = useState(false)
+  const [ratingMin, setRatingMin] = useState(0)
+  const [responseCap, setResponseCap] = useState<'any' | '15' | '30'>('any')
+  const [verifyId, setVerifyId] = useState(false)
+  const [verifyPhotos, setVerifyPhotos] = useState(false)
+  const [verifyInsurance, setVerifyInsurance] = useState(false)
+  const [maxCallout, setMaxCallout] = useState(1500)
 
   const filtered = useMemo(() => {
     const loc = locParam.trim().toLowerCase()
     const q = qParam.trim().toLowerCase()
 
-    return providers.filter((p) => {
+    let list = providers.filter((p) => {
       if (categoryId !== 'all' && p.categoryId !== categoryId) return false
-      if (p.rating < minRating) return false
-      if (emergencyOnly && !p.emergency) return false
-      if (verifiedOnly && !p.verified) return false
-      if (!matchesResponse(p, responseFilter)) return false
+      if (p.rating < ratingMin) return false
+      if (!matchesUrgencyParam(p, urgency)) return false
+
+      if (availToday && p.availableToday === false) return false
+      if (availTomorrow && !p.availableTomorrow) return false
+
+      if (responseCap === '15' && (p.responseMinutes == null || p.responseMinutes > 15)) return false
+      if (responseCap === '30' && (p.responseMinutes == null || p.responseMinutes > 30)) return false
+
+      const tags = getProviderTrustTags(p).map((t) => t.toLowerCase())
+      if (verifyId && !tags.some((t) => t.includes('id'))) return false
+      if (verifyPhotos && !tags.some((t) => t.includes('photo'))) return false
+      if (verifyInsurance && !tags.some((t) => t.includes('insurance'))) return false
+
+      if (p.calloutMax != null && p.calloutMax > maxCallout) return false
 
       if (loc) {
         const inArea =
-          p.city.toLowerCase().includes(loc) ||
-          p.areasServed.some((a) => a.toLowerCase().includes(loc))
+          p.city.toLowerCase().includes(loc) || p.areasServed.some((a) => a.toLowerCase().includes(loc))
         if (!inArea) return false
       }
 
       if (q) {
         const cat = getCategoryById(p.categoryId)
-        const blob = [p.name, p.description, ...(p.services || []), cat?.name ?? '']
+        const blob = [p.name, p.description, ...(p.services || []), cat?.name ?? '', p.subtitle ?? '']
           .join(' ')
           .toLowerCase()
         if (!blob.includes(q)) return false
@@ -63,175 +80,219 @@ export function SearchResultsPage() {
 
       return true
     })
-  }, [categoryId, minRating, emergencyOnly, verifiedOnly, responseFilter, locParam, qParam])
+
+    list = [...list].sort((a, b) => {
+      const bm = Number(b.bestMatch) - Number(a.bestMatch)
+      if (bm !== 0) return bm
+      return b.rating - a.rating
+    })
+
+    return list
+  }, [
+    categoryId,
+    ratingMin,
+    locParam,
+    qParam,
+    urgency,
+    availToday,
+    availTomorrow,
+    responseCap,
+    verifyId,
+    verifyPhotos,
+    verifyInsurance,
+    maxCallout,
+  ])
+
+  const cat = categoryId === 'all' ? null : getCategoryById(categoryId)
+  const headingCount = filtered.length
+  const headingLabel = cat ? cat.name.toLowerCase() : 'pros'
+  const headingPlace = locParam || 'your area'
 
   return (
-    <div className="min-h-screen bg-cream">
-      <div className="border-b border-border bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 lg:px-8">
-          <SearchBar
-            key={`${qParam}-${locParam}`}
-            variant="compact"
-            defaultService={qParam}
-            defaultLocation={locParam}
-          />
-        </div>
-      </div>
+    <div className="min-h-screen bg-page pb-28">
+      <SearchToolbar />
 
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">Search results</h1>
-            <p className="mt-1 text-sm text-charcoal/60">
-              {filtered.length} pro{filtered.length === 1 ? '' : 's'} match your filters
-              {locParam ? ` near ${locParam}` : ''}
-              {qParam ? ` for “${qParam}”` : ''}.
-            </p>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
+              {headingCount} trusted {headingLabel} available near {headingPlace}
+            </h1>
+            <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
+              <span className="text-charcoal/60">Sorted by best match</span>
+              <button type="button" className="font-bold text-primary hover:underline">
+                Why these results?
+              </button>
+            </div>
           </div>
-          <Link to="/" className="text-sm font-semibold text-trust hover:underline">
-            ← Back home
+          <Link to="/" className="text-sm font-semibold text-charcoal/60 hover:text-charcoal">
+            ← Home
           </Link>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px]">
-          <div>
-            <div className="rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-charcoal/45">Filters</p>
-              <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:flex-wrap">
-                <label className="flex min-w-[160px] flex-1 flex-col gap-1.5 text-sm">
-                  <span className="font-medium text-charcoal/70">Category</span>
-                  <select
-                    value={categoryId}
-                    onChange={(e) => setCategoryId(e.target.value as typeof categoryId)}
-                    className="rounded-xl border border-border bg-cream/60 px-3 py-2.5 text-sm outline-none ring-trust/25 focus:ring-2"
-                  >
-                    <option value="all">All categories</option>
-                    {categories.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
+        <div className="grid gap-8 lg:grid-cols-[280px_1fr]">
+          <aside className="h-fit space-y-6 rounded-2xl border border-border-ui bg-white p-5 shadow-sm lg:sticky lg:top-28">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wide text-charcoal/45">Availability</p>
+              <div className="mt-3 space-y-2 text-sm font-semibold text-charcoal/75">
+                <label className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={availToday}
+                    onChange={(e) => setAvailToday(e.target.checked)}
+                    className="h-4 w-4 rounded border-border-ui text-primary focus:ring-primary"
+                  />
+                  Available today
                 </label>
-
-                <label className="flex min-w-[160px] flex-1 flex-col gap-1.5 text-sm">
-                  <span className="font-medium text-charcoal/70">Minimum rating</span>
-                  <select
-                    value={minRating}
-                    onChange={(e) => setMinRating(Number(e.target.value))}
-                    className="rounded-xl border border-border bg-cream/60 px-3 py-2.5 text-sm outline-none ring-trust/25 focus:ring-2"
-                  >
-                    <option value={0}>Any rating</option>
-                    <option value={4}>4+ stars</option>
-                    <option value={4.5}>4.5+ stars</option>
-                    <option value={4.8}>4.8+ stars</option>
-                  </select>
+                <label className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={availTomorrow}
+                    onChange={(e) => setAvailTomorrow(e.target.checked)}
+                    className="h-4 w-4 rounded border-border-ui text-primary focus:ring-primary"
+                  />
+                  Available tomorrow
                 </label>
-
-                <label className="flex min-w-[160px] flex-1 flex-col gap-1.5 text-sm">
-                  <span className="font-medium text-charcoal/70">Response time</span>
-                  <select
-                    value={responseFilter}
-                    onChange={(e) => setResponseFilter(e.target.value as ResponseFilter)}
-                    className="rounded-xl border border-border bg-cream/60 px-3 py-2.5 text-sm outline-none ring-trust/25 focus:ring-2"
-                  >
-                    <option value="any">Any</option>
-                    <option value="fast">Fast (≤ about 45 min)</option>
-                    <option value="same_day">Same day</option>
-                  </select>
-                </label>
-
-                <div className="flex min-w-[200px] flex-1 flex-col justify-end gap-3 rounded-xl border border-dashed border-border bg-cream/40 px-3 py-3 sm:flex-row sm:items-center">
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-charcoal/75">
-                    <input
-                      type="checkbox"
-                      checked={emergencyOnly}
-                      onChange={(e) => setEmergencyOnly(e.target.checked)}
-                      className="h-4 w-4 rounded border-border text-trust focus:ring-trust"
-                    />
-                    Emergency available
-                  </label>
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-charcoal/75">
-                    <input
-                      type="checkbox"
-                      checked={verifiedOnly}
-                      onChange={(e) => setVerifiedOnly(e.target.checked)}
-                      className="h-4 w-4 rounded border-border text-trust focus:ring-trust"
-                    />
-                    Verified only
-                  </label>
-                </div>
               </div>
             </div>
 
-            <div className="mt-6 flex items-center justify-between gap-3">
-              <p className="text-xs text-charcoal/45">Showing cards with WhatsApp as primary CTA</p>
-              <div className="hidden sm:flex gap-2">
-                <TrustBadge variant="verified" />
-                <TrustBadge variant="emergency" />
+            <div className="border-t border-border-ui pt-5">
+              <p className="text-xs font-bold uppercase tracking-wide text-charcoal/45">Rating</p>
+              <div className="mt-3 space-y-2 text-sm font-semibold text-charcoal/75">
+                {[
+                  { v: 4.5, l: '4.5+' },
+                  { v: 4, l: '4.0+' },
+                  { v: 3, l: '3.0+' },
+                ].map((x) => (
+                  <label key={x.v} className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      name="rating"
+                      checked={ratingMin === x.v}
+                      onChange={() => setRatingMin(x.v)}
+                      className="h-4 w-4 border-border-ui text-primary focus:ring-primary"
+                    />
+                    {x.l}
+                  </label>
+                ))}
+                <label className="flex items-center gap-2">
+                  <input
+                    type="radio"
+                    name="rating"
+                    checked={ratingMin === 0}
+                    onChange={() => setRatingMin(0)}
+                    className="h-4 w-4 border-border-ui text-primary focus:ring-primary"
+                  />
+                  Any
+                </label>
               </div>
             </div>
 
-            <div className="mt-4 grid gap-6 md:grid-cols-2">
-              {filtered.map((p) => (
-                <ProviderCard key={p.id} provider={p} />
-              ))}
+            <div className="border-t border-border-ui pt-5">
+              <p className="text-xs font-bold uppercase tracking-wide text-charcoal/45">Response time</p>
+              <div className="mt-3 space-y-2 text-sm font-semibold text-charcoal/75">
+                {[
+                  { v: '15' as const, l: 'Under 15 min' },
+                  { v: '30' as const, l: 'Under 30 min' },
+                  { v: 'any' as const, l: 'Any' },
+                ].map((x) => (
+                  <label key={x.v} className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      name="resp"
+                      checked={responseCap === x.v}
+                      onChange={() => setResponseCap(x.v)}
+                      className="h-4 w-4 border-border-ui text-primary focus:ring-primary"
+                    />
+                    {x.l}
+                  </label>
+                ))}
+              </div>
             </div>
+
+            <div className="border-t border-border-ui pt-5">
+              <p className="text-xs font-bold uppercase tracking-wide text-charcoal/45">Verification</p>
+              <div className="mt-3 space-y-2 text-sm font-semibold text-charcoal/75">
+                <label className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={verifyId}
+                    onChange={(e) => setVerifyId(e.target.checked)}
+                    className="h-4 w-4 rounded border-border-ui text-primary focus:ring-primary"
+                  />
+                  ID checked
+                </label>
+                <label className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={verifyPhotos}
+                    onChange={(e) => setVerifyPhotos(e.target.checked)}
+                    className="h-4 w-4 rounded border-border-ui text-primary focus:ring-primary"
+                  />
+                  Work photos verified
+                </label>
+                <label className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={verifyInsurance}
+                    onChange={(e) => setVerifyInsurance(e.target.checked)}
+                    className="h-4 w-4 rounded border-border-ui text-primary focus:ring-primary"
+                  />
+                  Insurance verified
+                </label>
+              </div>
+            </div>
+
+            <div className="border-t border-border-ui pt-5">
+              <p className="text-xs font-bold uppercase tracking-wide text-charcoal/45">Max call-out (guide)</p>
+              <input
+                type="range"
+                min={200}
+                max={1500}
+                step={50}
+                value={maxCallout}
+                onChange={(e) => setMaxCallout(Number(e.target.value))}
+                className="mt-3 w-full accent-primary"
+              />
+              <p className="mt-2 text-xs font-semibold text-charcoal/55">Up to R{maxCallout}</p>
+            </div>
+
+            <div className="border-t border-border-ui pt-5">
+              <p className="text-xs font-bold uppercase tracking-wide text-charcoal/45">Category</p>
+              <select
+                value={categoryId}
+                onChange={(e) => setCategoryId(e.target.value as typeof categoryId)}
+                className="mt-3 w-full rounded-xl border border-border-ui bg-page px-3 py-2 text-sm font-semibold outline-none ring-primary/25 focus:ring-2"
+              >
+                <option value="all">All</option>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </aside>
+
+          <div className="space-y-4">
+            {filtered.map((p: Provider) => (
+              <SearchResultRow key={p.id} provider={p} />
+            ))}
 
             {filtered.length === 0 && (
-              <div className="mt-10 rounded-2xl border border-border bg-white p-10 text-center shadow-sm">
-                <p className="font-display text-lg font-bold text-charcoal">No matches yet</p>
-                <p className="mt-2 text-sm text-charcoal/60">Try widening filters or searching a nearby suburb.</p>
-                <Link
-                  to="/search"
-                  className="mt-6 inline-flex rounded-full bg-trust px-5 py-2.5 text-sm font-semibold text-white"
-                >
-                  Reset search
+              <div className="rounded-2xl border border-border-ui bg-white p-10 text-center shadow-sm">
+                <p className="font-display text-lg font-bold text-charcoal">No matches</p>
+                <p className="mt-2 text-sm text-charcoal/60">Try loosening filters or searching a nearby suburb.</p>
+                <Link to="/search" className="mt-6 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-white">
+                  Reset
                 </Link>
               </div>
             )}
           </div>
-
-          <aside className="lg:sticky lg:top-24 h-fit space-y-4">
-            <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-card">
-              <div className="border-b border-border bg-mint/40 px-4 py-3">
-                <p className="text-sm font-bold text-charcoal">Map</p>
-                <p className="text-xs text-charcoal/55">Visual preview — integrations come later.</p>
-              </div>
-              <div className="relative h-[280px] bg-gradient-to-br from-charcoal/[0.04] via-cream to-mint/50 sm:h-[320px] lg:h-[calc(100vh-12rem)] lg:min-h-[360px] lg:max-h-[520px]">
-                <div className="absolute inset-6 rounded-2xl border border-border/80 bg-white/60 backdrop-blur-[2px]" />
-                <svg className="absolute inset-0 h-full w-full opacity-[0.45]" viewBox="0 0 400 400" aria-hidden="true">
-                  <path
-                    d="M40 320c60-40 120-20 180 10s100 30 160-20"
-                    stroke="#127C56"
-                    strokeWidth="2"
-                    fill="none"
-                    strokeLinecap="round"
-                    strokeOpacity="0.35"
-                  />
-                  <path
-                    d="M60 80c80 40 140-20 220 20s80 100 40 160"
-                    stroke="#111827"
-                    strokeWidth="1.5"
-                    fill="none"
-                    strokeLinecap="round"
-                    strokeOpacity="0.12"
-                  />
-                  {filtered.slice(0, 5).map((p, i) => {
-                    const x = 80 + (i % 3) * 100 + (i * 13) % 40
-                    const y = 100 + Math.floor(i / 3) * 90 + (i * 17) % 30
-                    return <circle key={p.id} cx={x} cy={y} r="7" fill="#127C56" fillOpacity="0.55" />
-                  })}
-                </svg>
-                <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-white/95 p-3 shadow-md ring-1 ring-border">
-                  <p className="text-xs font-semibold text-charcoal">Pins show approximate service areas</p>
-                  <p className="mt-1 text-[11px] text-charcoal/55">Tap WhatsApp on a card to chat instantly.</p>
-                </div>
-              </div>
-            </div>
-          </aside>
         </div>
       </div>
+
+      <UrgentHelpBar />
     </div>
   )
 }

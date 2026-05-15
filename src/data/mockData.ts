@@ -19,6 +19,11 @@ export type BusinessHours = {
   hours: string
 }
 
+export type PriceGuideRow = {
+  label: string
+  range: string
+}
+
 export type Provider = {
   id: string
   slug: string
@@ -42,7 +47,31 @@ export type Provider = {
   hours: BusinessHours[]
   joinedYear: number
   jobsCompleted?: number
+  /** Rich profile (design reference) */
+  subtitle?: string
+  listImageUrl?: string
+  heroImageUrl?: string
+  workPhotoUrls?: string[]
+  calloutMin?: number
+  calloutMax?: number
+  responseMinutes?: number
+  availableToday?: boolean
+  availableTomorrow?: boolean
+  bestMatch?: boolean
+  trustTags?: string[]
+  verificationBullets?: string[]
+  paymentMethods?: string
+  distanceKm?: number
+  priceGuide?: PriceGuideRow[]
 }
+
+export type Urgency = 'emergency' | 'today' | 'week'
+
+const IMG_PLUMBER = 'https://images.unsplash.com/photo-1585704032815-1a382a4148db?auto=format&fit=crop&w=800&q=80'
+const IMG_HOME = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=80'
+const IMG_TRADIE = 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=80'
+const IMG_PLUMB2 = 'https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=600&q=80'
+const IMG_PLUMB3 = 'https://images.unsplash.com/photo-1607472586895-c7d2eacf136e?auto=format&fit=crop&w=600&q=80'
 
 export const categories: Category[] = [
   { id: 'plumber', name: 'Plumbers', slug: 'plumbers', shortLabel: 'Plumbing' },
@@ -88,6 +117,87 @@ export const seoLinks = [
 
 export const providers: Provider[] = [
   {
+    id: '0',
+    slug: 'kings-plumbing',
+    name: 'Kings Plumbing',
+    categoryId: 'plumber',
+    rating: 4.8,
+    reviewCount: 128,
+    areasServed: ['Umhlanga', 'Durban North', 'La Lucia', 'Glenashley'],
+    city: 'Umhlanga',
+    verified: true,
+    emergency: true,
+    responseTime: 'Usually within 8 min',
+    responseMinutes: 8,
+    subtitle: 'Verified plumber in Umhlanga',
+    description:
+      'Registered plumbing team for homes and apartments across the north coast corridor. We’re fussy about neat finishes, honest pricing, and explaining what actually failed before we start.',
+    services: [
+      'Burst pipes',
+      'Leaking pipes',
+      'Blocked drains',
+      'Geyser repairs',
+      'Geyser installations',
+      'Leak detection',
+      'Bathroom plumbing',
+      'Maintenance',
+    ],
+    phone: '+27310001122',
+    whatsapp: '27820001122',
+    yearsInBusiness: 6,
+    jobsCompleted: 920,
+    galleryColors: ['#127C56', '#0f766e', '#111827'],
+    listImageUrl: IMG_PLUMBER,
+    heroImageUrl: IMG_PLUMBER,
+    workPhotoUrls: [IMG_PLUMB2, IMG_PLUMB3, IMG_PLUMBER],
+    calloutMin: 450,
+    calloutMax: 650,
+    availableToday: true,
+    availableTomorrow: true,
+    bestMatch: true,
+    trustTags: ['ID checked', 'Work photos', 'PIRB registered'],
+    verificationBullets: [
+      'ID & address verified',
+      'PIRB registered plumber',
+      'Work photos verified',
+      '100+ customer reviews',
+      'Average response: 8 min',
+      '5+ years on FixLocal',
+    ],
+    paymentMethods: 'Cash, EFT, Card',
+    distanceKm: 12,
+    priceGuide: [
+      { label: 'Typical call-out', range: 'R450 – R650' },
+      { label: 'Geyser repair', range: 'R650 – R1,200' },
+      { label: 'Leak detection', range: 'R550 – R950' },
+      { label: 'Blocked drain', range: 'R450 – R850' },
+    ],
+    joinedYear: 2019,
+    reviews: [
+      {
+        id: 'rk1',
+        author: 'Tshepo M.',
+        rating: 5,
+        date: '2025-04-12',
+        jobType: 'Burst pipe',
+        text: 'WhatsApp’d photos at 6pm — they arrived quickly, fixed it properly, and left the kitchen tidy.',
+      },
+      {
+        id: 'rk2',
+        author: 'Anika R.',
+        rating: 5,
+        date: '2025-03-30',
+        jobType: 'Geyser element',
+        text: 'Clear quote before work started. Professional team — will use again.',
+      },
+    ],
+    hours: [
+      { day: 'Mon–Fri', hours: '07:30–17:30' },
+      { day: 'Sat', hours: '08:00–13:00' },
+      { day: 'Sun', hours: 'Emergency only' },
+    ],
+  },
+  {
     id: '1',
     slug: 'durban-north-plumbing-co',
     name: 'Durban North Plumbing Co.',
@@ -132,6 +242,14 @@ export const providers: Provider[] = [
       { day: 'Sat', hours: '08:00–14:00' },
       { day: 'Sun', hours: 'Emergency only' },
     ],
+    subtitle: 'Verified plumbers across Durban North',
+    listImageUrl: IMG_PLUMBER,
+    calloutMin: 450,
+    calloutMax: 850,
+    responseMinutes: 20,
+    availableToday: true,
+    availableTomorrow: true,
+    trustTags: ['ID checked', 'Work photos'],
   },
   {
     id: '2',
@@ -169,6 +287,13 @@ export const providers: Provider[] = [
       { day: 'Mon–Sat', hours: '07:30–17:30' },
       { day: 'Sun', hours: 'Emergency call-outs' },
     ],
+    listImageUrl:
+      'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80',
+    calloutMin: 500,
+    calloutMax: 750,
+    responseMinutes: 30,
+    availableToday: true,
+    trustTags: ['ID checked', 'Insurance verified'],
   },
   {
     id: '3',
@@ -376,6 +501,7 @@ export const providers: Provider[] = [
     yearsInBusiness: 15,
     galleryColors: ['#57534e', '#127C56', '#d6d3d1'],
     joinedYear: 2021,
+    trustTags: ['ID checked', 'Insurance verified'],
     reviews: [
       {
         id: 'r9',
@@ -402,9 +528,42 @@ export function getProviderBySlug(slug: string): Provider | undefined {
   return providers.find((p) => p.slug === slug)
 }
 
+export function getProviderTrustTags(p: Provider): string[] {
+  if (p.trustTags?.length) return p.trustTags
+  if (p.verified) return ['ID checked', 'Work photos']
+  return []
+}
+
+export function providerThumbUrl(p: Provider): string {
+  return (
+    p.listImageUrl ??
+    {
+      plumber: IMG_PLUMBER,
+      electrician:
+        'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=800&q=80',
+      handyman: IMG_TRADIE,
+      carpenter:
+        'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80',
+      painter:
+        'https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=800&q=80',
+      appliance:
+        'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80',
+      gate: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80',
+      roof: 'https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?auto=format&fit=crop&w=800&q=80',
+      waterproof:
+        'https://images.unsplash.com/photo-1503389152951-9f343605f61e?auto=format&fit=crop&w=800&q=80',
+      aircon:
+        'https://images.unsplash.com/photo-1631540575826-4b3f1bc948bc?auto=format&fit=crop&w=800&q=80',
+    }[p.categoryId] ??
+    IMG_TRADIE
+  )
+}
+
+export const heroHomeImageUrl = IMG_HOME
+
 export const featuredProviderSlugs = [
+  'kings-plumbing',
   'durban-north-plumbing-co',
   'mthembu-electrical-services',
   'phoenix-gate-motors',
-  'coastline-roof-repairs',
 ]

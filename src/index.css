@@ -14,6 +14,16 @@
   --color-border: #e5e0d8;
   --color-white: #ffffff;
 
+  /* Design system (visual reference) */
+  --color-navy: #0f172a;
+  --color-navy-deep: #0b1220;
+  --color-page: #f9fafb;
+  --color-primary: #16a34a;
+  --color-primary-dark: #15803d;
+  --color-featured: #fff9e6;
+  --color-border-ui: #e5e7eb;
+  --color-whatsapp: #25d366;
+
   --shadow-card: 0 1px 2px rgb(17 24 39 / 0.04), 0 8px 24px rgb(17 24 39 / 0.06);
   --shadow-float: 0 4px 14px rgb(17 24 39 / 0.08), 0 24px 48px rgb(17 24 39 / 0.06);
 }
@@ -23,6 +33,6 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-cream text-charcoal font-sans antialiased;
+    @apply bg-page text-charcoal font-sans antialiased;
   }
 }

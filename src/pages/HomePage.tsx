@@ -1,290 +1,273 @@
 import { Link } from 'react-router-dom'
-import { CategoryCard } from '../components/CategoryCard'
-import { HeroMockup } from '../components/HeroMockup'
-import { ProviderCard } from '../components/ProviderCard'
-import { SearchBar } from '../components/SearchBar'
-import { TrustBadge } from '../components/TrustBadge'
-import { categories, featuredProviderSlugs, providers, seoLinks } from '../data/mockData'
+import { FixBriefSearch } from '../components/FixBriefSearch'
+import { heroHomeImageUrl } from '../data/mockData'
 
-const featured = providers.filter((p) => featuredProviderSlugs.includes(p.slug))
+const needTiles = [
+  {
+    title: 'Plumbing',
+    lines: ['Burst pipes', 'Leaks', 'Drains'],
+    href: '/search?category=plumbers',
+    icon: (
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 3c-1.5 3-4 4.5-4 8a4 4 0 108 0c0-3.5-2.5-5-4-8zM9 17h6" />
+    ),
+  },
+  {
+    title: 'Electrical',
+    lines: ['Power trips', 'Faults', 'DB issues'],
+    href: '/search?category=electricians',
+    icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M13 10V3L4 14h7v7l9-11h-7z" />,
+  },
+  {
+    title: 'Geysers',
+    lines: ['No hot water', 'Burst geyser', 'Element'],
+    href: '/search?q=Geyser&category=plumbers',
+    icon: (
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M8 7c0-2 1.5-3 4-3s4 1 4 3v3H8V7zm0 5h8v6a2 2 0 01-2 2h-4a2 2 0 01-2-2v-6z" />
+    ),
+  },
+  {
+    title: 'Gate motors',
+    lines: ['Stuck gate', 'Remotes', 'Repairs'],
+    href: '/search?category=gate-motors',
+    icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 6h16M4 12h10M4 18h16" />,
+  },
+  {
+    title: 'Appliance repairs',
+    lines: ['Fridges', 'Ovens', 'Washers'],
+    href: '/search?category=appliance-repair',
+    icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 3H5v4M9 21H5v-4M15 3h4v4M15 21h4v-4M12 8v8" />,
+  },
+  {
+    title: 'Roof leaks',
+    lines: ['Tiles', 'Valleys', 'Storm checks'],
+    href: '/search?category=roof-repair',
+    icon: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 12l9-8 9 8M5 12v8h14v-8" />,
+  },
+]
 
 export function HomePage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border bg-cream">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-trust/30 to-transparent" />
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8 lg:py-24">
+      <section className="relative overflow-hidden border-b border-border-ui bg-page pb-28 pt-10 sm:pb-32 sm:pt-14 lg:pb-36">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1 text-xs font-semibold text-charcoal/70 shadow-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-trust" />
-              KZN · Gauteng · Western Cape
-            </p>
-            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-charcoal sm:text-5xl lg:text-[3.25rem]">
-              Find trusted local pros near you.
+            <h1 className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-navy sm:text-5xl lg:text-[3.15rem]">
+              Something broken at home?
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-charcoal/70 sm:text-xl">
-              Plumbers, electricians, handymen, carpenters, painters and repair specialists — verified, reviewed and
-              ready on WhatsApp.
-            </p>
-            <div className="mt-8 max-w-xl">
-              <SearchBar variant="hero" />
-            </div>
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-charcoal/55">
-              <span className="inline-flex items-center gap-1.5">
-                <svg className="h-4 w-4 text-trust" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                </svg>
-                No lead auctions
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <svg className="h-4 w-4 text-trust" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                </svg>
-                WhatsApp-first contact
-              </span>
-            </div>
-          </div>
-          <HeroMockup />
-        </div>
-      </section>
-
-      <section className="border-b border-border bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="font-display text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">
-                Popular categories
-              </h2>
-              <p className="mt-2 max-w-lg text-charcoal/65">Pick a trade — we’ll show pros who actually serve your area.</p>
-            </div>
-            <Link
-              to="/search"
-              className="inline-flex items-center gap-2 self-start text-sm font-semibold text-trust hover:underline sm:self-auto"
-            >
-              View all
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </Link>
-          </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {categories.slice(0, 8).map((c) => (
-              <CategoryCard key={c.id} category={c} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-border bg-mint/35 py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">
-              Built for real homes — and real WhatsApp chats
-            </h2>
-            <p className="mt-3 text-charcoal/70">
-              We verify identity and business details, moderate reviews and prioritise pros who respond quickly. You
-              stay in control: message first, call if you prefer, book when it feels right.
+            <p className="mt-4 text-2xl font-semibold text-primary sm:text-3xl">Find a trusted local pro near you.</p>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-charcoal/70">
+              Verified plumbers, electricians, geyser specialists and repair pros — ready on WhatsApp when you need help.
             </p>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {[
-              {
-                title: 'Verified listings',
-                body: 'ID checks, business registration where applicable, and spot checks on repeat complaints.',
-                icon: (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                ),
-              },
-              {
-                title: 'Reviews you can trust',
-                body: 'Job-tagged feedback from homeowners. We remove astroturfing and follow up on reports.',
-                icon: (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                ),
-              },
-              {
-                title: 'WhatsApp-first',
-                body: 'Most locals want a quick voice note, photos of the job, and a time — we make that the default.',
-                icon: (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                ),
-              },
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-border bg-white p-6 shadow-card transition hover:-translate-y-0.5 hover:shadow-float"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-mint text-trust">
-                  <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                    {item.icon}
-                  </svg>
+
+          <div className="relative">
+            <div className="overflow-hidden rounded-[1.75rem] shadow-float ring-1 ring-black/5">
+              <img src={heroHomeImageUrl} alt="" className="aspect-[4/3] h-full w-full object-cover sm:aspect-[5/4]" loading="eager" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/35 via-transparent to-transparent" />
+            </div>
+
+            <div className="absolute -bottom-6 left-4 right-4 sm:left-6 sm:right-6 lg:-bottom-8">
+              <div className="rounded-2xl border border-border-ui bg-white p-4 shadow-float">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wide text-charcoal/45">Live brief</p>
+                    <p className="mt-1 font-display text-lg font-bold text-charcoal">Geyser leaking · Umhlanga</p>
+                    <span className="mt-2 inline-flex rounded-full bg-mint px-2.5 py-1 text-xs font-bold text-primary-dark">
+                      Available today
+                    </span>
+                  </div>
+                  <a
+                    href="https://wa.me/27820001122"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full bg-whatsapp text-white shadow-md transition hover:brightness-105"
+                    aria-label="WhatsApp"
+                  >
+                    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    </svg>
+                  </a>
                 </div>
-                <h3 className="mt-4 font-display text-lg font-bold text-charcoal">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-charcoal/65">{item.body}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <TrustBadge variant="verified" />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-border bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center font-display text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">
-            How it works
-          </h2>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {[
-              { step: '01', title: 'Search your suburb', body: 'Tell us what you need and where you are — no account required to browse.' },
-              { step: '02', title: 'Compare pros', body: 'Ratings, response times, areas served and services — pick who feels right.' },
-              { step: '03', title: 'Message on WhatsApp', body: 'Send photos, get a ballpark, book a slot. Pay the pro directly as agreed.' },
-            ].map((s) => (
-              <div key={s.step} className="relative rounded-2xl border border-border bg-cream/60 p-6">
-                <span className="font-display text-5xl font-extrabold text-charcoal/[0.07]">{s.step}</span>
-                <h3 className="-mt-8 font-display text-xl font-bold text-charcoal">{s.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-charcoal/65">{s.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-border bg-cream py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 className="font-display text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">Featured pros</h2>
-              <p className="mt-2 text-charcoal/65">High response rates, strong reviews, verified details.</p>
-            </div>
-            <Link
-              to="/search"
-              className="inline-flex items-center justify-center rounded-full bg-charcoal px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-charcoal/90"
-            >
-              Browse directory
-            </Link>
-          </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {featured.map((p) => (
-              <ProviderCard key={p.id} provider={p} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-border bg-white py-14 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-            <div>
-              <h2 className="font-display text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">
-                Homeowners save time. Pros get fair leads.
-              </h2>
-              <ul className="mt-6 space-y-4 text-charcoal/75">
-                <li className="flex gap-3">
-                  <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint text-trust">
-                    <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </span>
-                  <span>
-                    <strong className="text-charcoal">Clear profiles</strong> — services, areas, photos and hours in
-                    one place.
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint text-trust">
-                    <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </span>
-                  <span>
-                    <strong className="text-charcoal">Emergency-friendly</strong> — filter pros who take urgent call-outs.
-                  </span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint text-trust">
-                    <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                    </svg>
-                  </span>
-                  <span>
-                    <strong className="text-charcoal">No middleman on the job</strong> — you agree scope and price with
-                    the business.
-                  </span>
-                </li>
-              </ul>
-            </div>
-            <div className="rounded-[1.75rem] border border-border bg-gradient-to-br from-mint/50 to-cream p-8 shadow-card">
-              <p className="text-sm font-semibold uppercase tracking-wider text-charcoal/45">Typical homeowner flow</p>
-              <p className="mt-3 font-display text-xl font-bold text-charcoal">“Burst pipe in Phoenix at 7pm.”</p>
-              <div className="mt-6 space-y-3 rounded-2xl bg-white/90 p-4 text-sm text-charcoal/70 shadow-sm ring-1 ring-border">
-                <p>1. Search “plumber” + “Phoenix”</p>
-                <p>2. Filter verified + emergency</p>
-                <p>3. WhatsApp photos → get quote → booked</p>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-2">
-                <TrustBadge variant="emergency" />
-                <TrustBadge variant="response" label="Usually within 25 min" />
+                <dl className="mt-4 grid gap-2 text-sm text-charcoal/70 sm:grid-cols-3">
+                  <div className="rounded-xl bg-page px-3 py-2">
+                    <dt className="text-[11px] font-semibold uppercase tracking-wide text-charcoal/45">Verified pros</dt>
+                    <dd className="font-bold text-charcoal">4 nearby</dd>
+                  </div>
+                  <div className="rounded-xl bg-page px-3 py-2">
+                    <dt className="text-[11px] font-semibold uppercase tracking-wide text-charcoal/45">Typical call-out</dt>
+                    <dd className="font-bold text-charcoal">R450 – R850</dd>
+                  </div>
+                  <div className="rounded-xl bg-page px-3 py-2">
+                    <dt className="text-[11px] font-semibold uppercase tracking-wide text-charcoal/45">Fastest response</dt>
+                    <dd className="font-bold text-charcoal">8 min</dd>
+                  </div>
+                </dl>
               </div>
             </div>
           </div>
         </div>
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-page to-transparent" />
       </section>
 
-      <section className="bg-charcoal py-14 text-white sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-            <div>
-              <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">List your trade business on FixLocal</h2>
-              <p className="mt-4 text-base leading-relaxed text-white/70">
-                Get discovered by homeowners in Durban, Ballito, Joburg, Cape Town and beyond. Start free, upgrade when
-                you want more visibility and lead insights.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  to="/for-providers"
-                  className="inline-flex items-center justify-center rounded-xl bg-amber px-6 py-3.5 text-sm font-bold text-charcoal shadow-sm transition hover:bg-amber-dark hover:text-white"
-                >
-                  See plans & pricing
-                </Link>
-                <Link
-                  to="/dashboard"
-                  className="inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
-                >
-                  Preview dashboard
-                </Link>
-              </div>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm">
-              <p className="text-xs font-semibold uppercase tracking-wider text-white/45">What you get</p>
-              <ul className="mt-4 space-y-3 text-sm text-white/75">
-                <li>WhatsApp & call tracking</li>
-                <li>Review invites after jobs</li>
-                <li>Featured placement on higher tiers</li>
-                <li>Profile completion checklist</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+      <section className="relative z-10 -mt-16 px-4 sm:-mt-20 sm:px-6 lg:-mt-24 lg:px-8">
+        <FixBriefSearch />
       </section>
 
-      <section className="bg-cream py-12 sm:py-16">
+      <section className="border-b border-border-ui bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-display text-xl font-bold text-charcoal sm:text-2xl">Find pros by suburb & category</h2>
-          <p className="mt-2 max-w-2xl text-sm text-charcoal/60">
-            Handy entry points for search — more areas and trades ship with the full product.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {seoLinks.map((l) => (
+          <h2 className="font-display text-2xl font-bold text-charcoal sm:text-3xl">What do you need help with?</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {needTiles.map((t) => (
               <Link
-                key={l.href}
-                to={l.href}
-                className="rounded-full border border-border bg-white px-3 py-1.5 text-xs font-medium text-charcoal/75 shadow-sm transition hover:border-trust/40 hover:text-trust"
+                key={t.title}
+                to={t.href}
+                className="group rounded-2xl border border-border-ui bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-md"
               >
-                {l.label}
+                <div className="flex items-start gap-4">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-page text-charcoal ring-1 ring-border-ui">
+                    <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                      {t.icon}
+                    </svg>
+                  </span>
+                  <div>
+                    <p className="font-display text-lg font-bold text-charcoal">{t.title}</p>
+                    <ul className="mt-2 space-y-1 text-sm text-charcoal/60">
+                      {t.lines.map((l) => (
+                        <li key={l}>{l}</li>
+                      ))}
+                    </ul>
+                    <p className="mt-3 text-sm font-semibold text-primary">Browse pros →</p>
+                  </div>
+                </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative border-b border-white/10 bg-navy py-16 text-white sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-10 md:grid-cols-3">
+            {[
+              {
+                title: 'Verified properly',
+                body: 'We check identity, location and qualifications so you’re not guessing who’s at your gate.',
+              },
+              {
+                title: 'No quote spam',
+                body: 'You choose who to contact. Your number isn’t blasted out to dozens of random businesses.',
+              },
+              {
+                title: 'Built for WhatsApp',
+                body: 'Start chats instantly with a clear brief — photos, suburb and urgency already in context.',
+              },
+            ].map((x) => (
+              <div key={x.title} className="flex gap-4">
+                <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-bold">{x.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">{x.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative z-20 mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-[1.5rem] border border-border-ui bg-white p-5 shadow-float sm:p-6">
+            <p className="text-xs font-bold uppercase tracking-wide text-charcoal/45">Featured pro</p>
+            <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-center">
+              <img
+                src="https://images.unsplash.com/photo-1585704032815-1a382a4148db?auto=format&fit=crop&w=200&q=80"
+                alt=""
+                className="h-20 w-20 shrink-0 rounded-2xl object-cover ring-1 ring-border-ui"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="font-display text-xl font-bold text-charcoal">Kings Plumbing</p>
+                <p className="text-sm text-charcoal/60">Verified plumber in Umhlanga</p>
+                <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
+                  <span className="inline-flex items-center gap-1 font-semibold text-charcoal">
+                    <svg className="h-4 w-4 text-amber" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    4.8 (128 reviews)
+                  </span>
+                  <span className="text-charcoal/55">Responds in 8 min</span>
+                  <span className="font-semibold text-charcoal">Call-out: R450 – R650</span>
+                </div>
+              </div>
+              <div className="flex w-full flex-col gap-2 sm:w-auto sm:min-w-[220px]">
+                <a
+                  href="https://wa.me/27820001122"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp py-3 text-sm font-bold text-white shadow-sm hover:brightness-105"
+                >
+                  WhatsApp
+                </a>
+                <Link
+                  to="/p/kings-plumbing"
+                  className="inline-flex items-center justify-center rounded-xl border border-border-ui py-3 text-sm font-bold text-charcoal hover:border-primary/35"
+                >
+                  View profile
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-page pb-16 pt-28 sm:pb-20 sm:pt-32">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-display text-2xl font-bold text-charcoal sm:text-3xl">Know what you might pay before you call.</h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {[
+              { label: 'Plumber call-out', range: 'R450 – R850' },
+              { label: 'Electrician call-out', range: 'R500 – R750' },
+              { label: 'Geyser repair', range: 'R850 – R1,200' },
+            ].map((p) => (
+              <div key={p.label} className="rounded-2xl border border-border-ui bg-white p-5 shadow-sm">
+                <p className="text-sm font-semibold text-charcoal/55">{p.label}</p>
+                <p className="mt-2 font-display text-2xl font-extrabold text-charcoal">{p.range}</p>
+              </div>
+            ))}
+          </div>
+          <Link to="/search" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline">
+            View more prices →
+          </Link>
+        </div>
+      </section>
+
+      <section id="how-it-works" className="scroll-mt-28 border-b border-border-ui bg-white py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-center font-display text-2xl font-bold text-charcoal sm:text-3xl">How it works</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              { t: 'Tell us what’s wrong', d: 'A few quick details — what, where and how urgent.' },
+              { t: 'Compare trusted pros', d: 'Reviews, response times, verification and call-out guidance.' },
+              { t: 'Message on WhatsApp', d: 'Send photos, agree scope, book a time. Pay the business directly.' },
+            ].map((s) => (
+              <div key={s.t} className="rounded-2xl border border-border-ui bg-page p-6">
+                <h3 className="font-display text-lg font-bold text-charcoal">{s.t}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal/65">{s.d}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link
+              to="/search"
+              className="inline-flex rounded-full bg-primary px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-primary-dark"
+            >
+              Browse all pros
+            </Link>
+            <Link to="/for-providers" className="text-sm font-bold text-primary hover:underline">
+              List your business →
+            </Link>
           </div>
         </div>
       </section>
