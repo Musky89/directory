@@ -56,23 +56,39 @@ export function ProviderProfilePage() {
       : ['Listing submitted', 'Verification in progress'])
 
   return (
-    <div className="bg-page pb-24 pt-4 sm:pt-6">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <Link to="/search" className="inline-flex items-center gap-2 text-sm font-bold text-charcoal/60 hover:text-charcoal">
+    <div className="bg-page pb-24">
+      <div className="relative overflow-hidden bg-gradient-to-br from-navy-deep via-navy-mid to-navy pb-10 pt-5 text-white sm:pb-12 sm:pt-6">
+        <div className="fixlocal-dots-dark absolute inset-0 opacity-45" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy-deep/80 to-transparent" />
+        <p
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-display text-[clamp(3.5rem,14vw,10rem)] font-black uppercase tracking-tighter text-white/[0.05]"
+        >
+          Verified
+        </p>
+        <div className="relative mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-10">
+          <Link to="/search" className="inline-flex items-center gap-2 text-sm font-bold text-white/70 transition hover:text-white">
             <span aria-hidden="true">←</span> Back to results
           </Link>
           <div className="flex gap-2">
-            <button type="button" className="rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-charcoal/70 hover:border-primary/35">
+            <button
+              type="button"
+              className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white/90 backdrop-blur-md transition hover:bg-white/15"
+            >
               Share
             </button>
-            <button type="button" className="rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-charcoal/70 hover:border-primary/35">
+            <button
+              type="button"
+              className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white/90 backdrop-blur-md transition hover:bg-white/15"
+            >
               Save
             </button>
           </div>
         </div>
+      </div>
 
-        <section className="mt-6 overflow-hidden rounded-[1.75rem] border border-border bg-white shadow-xl">
+      <div className="relative z-10 -mt-12 mx-auto max-w-7xl px-4 sm:-mt-16 sm:px-6 lg:px-10">
+        <section className="overflow-hidden rounded-[2rem] border border-border bg-surface shadow-2xl ring-1 ring-black/[0.04]">
           <div className="grid gap-6 p-6 lg:grid-cols-[320px_1fr_320px] lg:items-start lg:p-8">
             <div className="overflow-hidden rounded-2xl ring-1 ring-border">
               <img src={heroImg} alt="" className="aspect-[4/5] w-full object-cover sm:aspect-[3/4] lg:h-full lg:min-h-[360px]" loading="lazy" />
@@ -158,16 +174,18 @@ export function ProviderProfilePage() {
             </aside>
           </div>
 
-          <div className="border-t border-border px-4 sm:px-8">
-            <div className="flex gap-2 overflow-x-auto py-3">
+            <div className="border-t border-border bg-surface-2/50 px-4 sm:px-8">
+            <div className="flex gap-1 overflow-x-auto py-3 sm:gap-2">
               {tabs.map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
                   className={[
-                    'whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold transition',
-                    tab === t.id ? 'bg-navy text-white' : 'text-charcoal/60 hover:bg-page',
+                    'whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-extrabold transition duration-300',
+                    tab === t.id
+                      ? 'bg-gradient-to-b from-navy to-navy-mid text-white shadow-lg ring-1 ring-white/10'
+                      : 'text-muted hover:bg-surface hover:text-ink',
                   ].join(' ')}
                 >
                   {t.label}

@@ -3,7 +3,7 @@
 @theme {
   /* Typography */
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Sora', 'Inter', ui-sans-serif, system-ui, sans-serif;
 
   /* Neutrals — cooler, more “product” */
   --color-ink: #070b12;
@@ -99,6 +99,74 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+  .fixlocal-grid {
+    background-size: 44px 44px;
+    background-image:
+      linear-gradient(to right, rgb(7 11 18 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(7 11 18 / 0.045) 1px, transparent 1px);
+  }
+  .fixlocal-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+  .fl-marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 2.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fl-marquee-animate {
+      animation: fl-marquee-x 38s linear infinite;
+    }
+  }
+  .fl-hero-reveal > * {
+    opacity: 0;
+    animation: fl-hero-fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .fl-hero-reveal > *:nth-child(1) {
+    animation-delay: 0.05s;
+  }
+  .fl-hero-reveal > *:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  .fl-hero-reveal > *:nth-child(3) {
+    animation-delay: 0.18s;
+  }
+  .fl-hero-reveal > *:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .fl-hero-reveal > *:nth-child(5) {
+    animation-delay: 0.3s;
+  }
+}
+
+@keyframes fl-marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fl-hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-marquee-animate {
+    animation: none !important;
+  }
+  .fl-hero-reveal > * {
+    opacity: 1;
+    animation: none !important;
   }
 }
 
