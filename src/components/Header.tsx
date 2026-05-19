@@ -41,9 +41,12 @@ export function Header() {
           <NavLink to="/search" className={navClass}>
             Find help
           </NavLink>
-          <a href="/#how-it-works" className="py-1 text-[13px] font-semibold tracking-tight text-muted transition hover:text-ink">
+          <NavLink to="/how-it-works" className={navClass}>
             How it works
-          </a>
+          </NavLink>
+          <NavLink to="/trust" className={navClass}>
+            Trust
+          </NavLink>
           <NavLink to="/for-providers" className={navClass}>
             For providers
           </NavLink>
@@ -108,9 +111,15 @@ export function Header() {
             <Link to="/search" className="rounded-2xl px-4 py-3.5 text-base font-semibold text-ink hover:bg-surface-2" onClick={() => setOpen(false)}>
               Find help
             </Link>
-            <a href="/#how-it-works" className="rounded-2xl px-4 py-3.5 text-base font-semibold text-ink hover:bg-surface-2" onClick={() => setOpen(false)}>
+            <Link to="/how-it-works" className="rounded-2xl px-4 py-3.5 text-base font-semibold text-ink hover:bg-surface-2" onClick={() => setOpen(false)}>
               How it works
-            </a>
+            </Link>
+            <Link to="/trust" className="rounded-2xl px-4 py-3.5 text-base font-semibold text-ink hover:bg-surface-2" onClick={() => setOpen(false)}>
+              Trust
+            </Link>
+            <Link to="/quote" className="rounded-2xl px-4 py-3.5 text-base font-semibold text-ink hover:bg-surface-2" onClick={() => setOpen(false)}>
+              Get a quote
+            </Link>
             <Link to="/for-providers" className="rounded-2xl px-4 py-3.5 text-base font-semibold text-ink hover:bg-surface-2" onClick={() => setOpen(false)}>
               For providers
             </Link>

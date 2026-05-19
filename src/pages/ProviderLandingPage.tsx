@@ -77,7 +77,7 @@ export function ProviderLandingPage() {
 
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Link
-                to="/dashboard"
+                to="/onboarding"
                 className="inline-flex items-center justify-center rounded-xl bg-primary px-6 py-3.5 text-sm font-extrabold text-white shadow-sm hover:bg-primary-dark"
               >
                 Create your profile
@@ -174,7 +174,7 @@ export function ProviderLandingPage() {
           <h2 className="font-display text-2xl font-bold text-charcoal sm:text-3xl">Ready to show up where people search?</h2>
           <p className="mt-3 text-charcoal/65">Create your profile in a few minutes — you can polish it as you go.</p>
           <Link
-            to="/dashboard"
+            to="/onboarding"
             className="mt-8 inline-flex items-center justify-center rounded-xl bg-primary px-8 py-3.5 text-sm font-extrabold text-white shadow-sm hover:bg-primary-dark"
           >
             Create profile

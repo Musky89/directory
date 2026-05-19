@@ -22,8 +22,23 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/how-it-works" className="font-semibold text-ink/85 transition hover:text-primary">
+                  How it works
+                </Link>
+              </li>
+              <li>
+                <Link to="/quote" className="font-semibold text-ink/85 transition hover:text-primary">
+                  Get a quote
+                </Link>
+              </li>
+              <li>
                 <Link to="/for-providers" className="font-semibold text-ink/85 transition hover:text-primary">
                   For providers
+                </Link>
+              </li>
+              <li>
+                <Link to="/onboarding" className="font-semibold text-ink/85 transition hover:text-primary">
+                  List your business
                 </Link>
               </li>
               <li>
@@ -35,10 +50,14 @@ export function Footer() {
           </div>
           <div>
             <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-subtle">Trust</p>
-            <ul className="mt-4 space-y-3 text-sm text-muted">
-              <li>Verification & reviews</li>
-              <li>Report a listing</li>
-              <li>Help centre</li>
+            <ul className="mt-4 space-y-3 text-sm">
+              <li>
+                <Link to="/trust" className="font-semibold text-ink/85 transition hover:text-primary">
+                  Trust & safety
+                </Link>
+              </li>
+              <li className="text-muted">Report a listing</li>
+              <li className="text-muted">Help centre</li>
             </ul>
           </div>
           <div>

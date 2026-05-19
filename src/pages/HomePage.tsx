@@ -276,8 +276,11 @@ export function HomePage() {
             <Link to="/search" className="fl-btn-primary !rounded-full !px-8">
               Browse all pros
             </Link>
-            <Link to="/for-providers" className="text-sm font-bold text-primary hover:underline">
-              List your business →
+            <Link to="/how-it-works" className="fl-btn-secondary !rounded-full !px-8">
+              Full guide
+            </Link>
+            <Link to="/quote" className="text-sm font-bold text-primary hover:underline">
+              Get a quote →
             </Link>
           </div>
         </div>

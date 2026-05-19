@@ -567,3 +567,49 @@ export const featuredProviderSlugs = [
   'mthembu-electrical-services',
   'phoenix-gate-motors',
 ]
+
+export type PricingPlan = {
+  id: string
+  name: string
+  price: string
+  period: string
+  tagline: string
+  features: string[]
+  highlight?: boolean
+}
+
+export const pricingPlans: PricingPlan[] = [
+  {
+    id: 'free',
+    name: 'Free',
+    price: 'R0',
+    period: 'forever',
+    tagline: 'Get listed and start showing up',
+    features: ['Basic listing', 'Suburb search visibility', '3 leads / month', 'WhatsApp button'],
+  },
+  {
+    id: 'starter',
+    name: 'Starter',
+    price: 'R49',
+    period: 'month',
+    tagline: 'For solo tradies serious about growth',
+    features: ['Verified badge', '15 leads / month', 'Photo gallery', 'Lead alerts'],
+  },
+  {
+    id: 'pro',
+    name: 'Pro',
+    price: 'R99',
+    period: 'month',
+    tagline: 'Most chosen by small businesses',
+    features: ['Unlimited leads', 'Priority in search', 'Profile insights', 'Response tracking'],
+    highlight: true,
+  },
+  {
+    id: 'featured',
+    name: 'Featured',
+    price: 'R399',
+    period: 'month',
+    tagline: 'Stand out in your corridor',
+    features: ['Top placement', 'Available today badge', 'Workshop visit verification', 'Priority support'],
+  },
+]
